@@ -14,7 +14,7 @@ export function EducationAchievements() {
       <div className="flex flex-col items-center text-center mb-16">
         <SlideIn direction="left" distance={80}>
           <Badge variant="outline" className="mb-3 font-mono text-xs border-indigo-300 text-indigo-800 bg-indigo-50 px-3.5 py-1">
-            Scene 06 // Recognition &amp; Credentials
+            Scene 06 // Academic Degrees &amp; Enterprise Milestones
           </Badge>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
             Education &amp; Key Milestones

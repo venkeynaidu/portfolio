@@ -9,6 +9,7 @@ import { AboutSection } from "@/components/about-section";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { SkillsInteractive } from "@/components/skills-interactive";
 import { ProjectsSection } from "@/components/projects-section";
+import { CertificationsSection } from "@/components/certifications-section";
 import { EducationAchievements } from "@/components/education-achievements";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
@@ -42,16 +43,17 @@ function PortfolioHome() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    // 7 Scene Documentary Mapping:
-    // 0: Hero, 1: About, 2: Skills/Workstation, 3: Experience, 4: Projects/World, 5: Achievements, 6: Contact
+    // 8 Scene Documentary Mapping:
+    // 0: Hero, 1: About, 2: Skills/Workstation, 3: Experience, 4: Projects, 5: Certifications, 6: Achievements, 7: Contact
     const sectionSceneMap: Record<string, number> = {
       hero: 0,
       about: 1,
       skills: 2,
       experience: 3,
       projects: 4,
-      achievements: 5,
-      contact: 6,
+      certifications: 5,
+      achievements: 6,
+      contact: 7,
     };
 
     const sectionIds = [
@@ -60,6 +62,7 @@ function PortfolioHome() {
       "skills",
       "experience",
       "projects",
+      "certifications",
       "achievements",
       "contact",
     ];
@@ -102,6 +105,7 @@ function PortfolioHome() {
         <SkillsInteractive />
         <ExperienceTimeline />
         <ProjectsSection />
+        <CertificationsSection />
         <EducationAchievements />
         <ContactSection />
       </main>

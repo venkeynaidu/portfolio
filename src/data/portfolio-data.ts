@@ -51,6 +51,23 @@ export interface EducationItem {
   details?: string;
 }
 
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issuerBadge: string;
+  date: string;
+  certCode?: string;
+  verifyUrl?: string;
+  instructor?: string;
+  duration?: string;
+  image: string;
+  highlights: string[];
+  skills: string[];
+  description: string;
+  themeColor: "sky" | "purple" | "emerald" | "amber" | "indigo";
+}
+
 export interface AchievementItem {
   title: string;
   organization: string;
@@ -81,9 +98,9 @@ export const portfolioData = {
 
   stats: [
     { label: "Years Experience", value: "6+", subtext: "Full Stack & Cloud Architecture" },
+    { label: "AI & Cloud Certs", value: "5", subtext: "Google Cloud, Udemy, Jio & GenAI" },
     { label: "Enterprise Projects", value: "7", subtext: "Defense, Industrial ERPs & Web Apps" },
     { label: "Notice Period", value: "1 Month", subtext: "Available for Immediate Joining" },
-    { label: "Test Automation", value: "100%", subtext: "Automated E2E Playwright & Postman" },
   ],
 
   top5Skills: [
@@ -461,6 +478,107 @@ export const portfolioData = {
       institution: "Government Junior College",
       year: "2014",
       details: "State board certification with distinction in mathematical sciences and quantitative analysis.",
+    },
+  ],
+
+  certifications: [
+    {
+      id: "udemy-coding-with-ai",
+      title: "Coding With AI - Planning To Production",
+      issuer: "Udemy",
+      issuerBadge: "Udemy Certified",
+      date: "Aug. 13, 2026",
+      certCode: "UC-839d6d29-2dd0-41a0-a73d-7689b72e36fb",
+      verifyUrl: "https://ude.my/UC-839d6d29-2dd0-41a0-a73d-7689b72e36fb",
+      instructor: "Brad Traversy",
+      duration: "16.5 total hours",
+      image: "/certificates/udemy-coding-with-ai.png",
+      highlights: [
+        "Architecting software plans & data models with AI reasoning",
+        "Full-stack code generation, debugging, refactoring & API development",
+        "Deploying production-grade web systems with modern AI assistance",
+      ],
+      skills: ["AI-Assisted Coding", "Prompt Engineering", "Full Stack Development", "Production Deployment"],
+      description:
+        "Comprehensive 16.5-hour certification covering the complete lifecycle of software engineering with AI—from system specification and prompt architecture to automated production releases.",
+      themeColor: "purple" as const,
+    },
+    {
+      id: "google-cloud-genai",
+      title: "Introduction to Generative AI",
+      issuer: "Google Cloud & Simplilearn SkillUp",
+      issuerBadge: "Powered by Google Cloud",
+      date: "29th October 2026",
+      certCode: "10964161",
+      instructor: "Krishna Kumar (CEO, Simplilearn)",
+      image: "/certificates/google-cloud-simplilearn-generative-ai.jpg",
+      highlights: [
+        "Google Cloud AI foundational infrastructure & capabilities",
+        "Large Language Models (LLMs) & generative architectures",
+        "Enterprise-scale AI integration, prompting & governance",
+      ],
+      skills: ["Google Cloud", "Generative AI", "LLMs", "Cloud Architecture"],
+      description:
+        "Official course powered by Google Cloud acknowledging deep understanding of generative AI mechanisms, foundation models, and cloud-native AI integration paradigms.",
+      themeColor: "sky" as const,
+    },
+    {
+      id: "jiopc-ai-classroom",
+      title: "AI Classroom Foundation Course",
+      issuer: "JioPC & Jio Institute",
+      issuerBadge: "Jio Institute Certified",
+      date: "October 2026",
+      certCode: "kK8gYpVKi170",
+      instructor: "Dr. Shailesh Kumar (Dean) & Dr. Palak Sheth (Project Director)",
+      image: "/certificates/jiopc-ai-classroom.jpg",
+      highlights: [
+        "Core artificial intelligence methodologies & neural modeling",
+        "Data-driven computational problem solving & machine intelligence",
+        "Enterprise implementation strategies on JioPC cloud compute",
+      ],
+      skills: ["Artificial Intelligence", "Machine Learning", "Jio Institute", "Cloud Computing"],
+      description:
+        "Academic and industry certification awarded by Jio Institute leaders, validating mastery in applied AI foundations, predictive workflows, and intelligent computing systems.",
+      themeColor: "indigo" as const,
+    },
+    {
+      id: "simplilearn-genai-beginners",
+      title: "Generative AI for Beginners",
+      issuer: "Simplilearn SkillUp",
+      issuerBadge: "Simplilearn Verified",
+      date: "30th October 2026",
+      certCode: "10968867",
+      instructor: "Krishna Kumar (CEO, Simplilearn)",
+      image: "/certificates/simplilearn-generative-ai-beginners.jpg",
+      highlights: [
+        "Generative AI mechanics, attention mechanisms & embeddings",
+        "Effective prompting techniques for automated workflows",
+        "Ethical AI considerations and rapid software prototyping",
+      ],
+      skills: ["Generative AI", "Prompt Design", "AI Prototyping", "Automation"],
+      description:
+        "Verified credential recognizing skills in generative AI fundamentals, multimodal prompt composition, and integrating AI acceleration tools into everyday development.",
+      themeColor: "amber" as const,
+    },
+    {
+      id: "be10x-ai-tools-claude",
+      title: "AI Tools & Claude Workshop",
+      issuer: "be10x",
+      issuerBadge: "be10x Verified",
+      date: "October 31st, 2026",
+      certCode: "Verified Workshop",
+      instructor: "Aditya Goenka & Aditya Kachave (Co-founders)",
+      image: "/certificates/be10x-ai-tools-claude.jpg",
+      highlights: [
+        "Mastering Claude AI for rapid prompt engineering & coding",
+        "Code and debug complex software in under 10 minutes using AI",
+        "Analyze enterprise datasets and generate insights in under 30 minutes",
+        "Build executive-level presentations in under 5 minutes",
+      ],
+      skills: ["Claude AI", "Rapid AI Debugging", "Data Analytics", "Workflow Automation"],
+      description:
+        "Intensive hands-on workshop credential focused on advanced Claude AI orchestration, rapid coding/debugging acceleration, and multi-modal productivity automation.",
+      themeColor: "emerald" as const,
     },
   ],
 
