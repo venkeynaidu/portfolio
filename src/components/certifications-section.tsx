@@ -61,7 +61,8 @@ export function CertificationsSection() {
   const [filter, setFilter] = useState<string>("all");
 
   const categories = [
-    { id: "all", label: "All Certifications (5)" },
+    { id: "all", label: "All Credentials (6)" },
+    { id: "awards", label: "🏆 MicroGenesis Honor" },
     { id: "genai", label: "Generative AI & LLMs" },
     { id: "cloud", label: "Google Cloud & Enterprise" },
     { id: "tools", label: "Claude & AI Coding" },
@@ -69,6 +70,8 @@ export function CertificationsSection() {
 
   const filteredCerts = portfolioData.certifications.filter((cert) => {
     if (filter === "all") return true;
+    if (filter === "awards")
+      return cert.id === "microgenesis-outstanding-performance";
     if (filter === "genai")
       return (
         cert.id === "google-cloud-genai" ||

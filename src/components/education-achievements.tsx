@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { GraduationCap, Trophy, Calendar, Sparkles, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
+import { GraduationCap, Trophy, Calendar, Sparkles, CheckCircle2, ExternalLink } from "lucide-react";
 import { portfolioData } from "@/data/portfolio-data";
 import { SlideIn } from "@/components/ui/slide-in";
 
@@ -100,6 +101,26 @@ export function EducationAchievements() {
                     <p className="text-xs text-slate-600 leading-relaxed font-normal">
                       {item.description}
                     </p>
+
+                    {item.image && (
+                      <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-amber-300 bg-slate-900 mt-2 group shadow-2xs">
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <a
+                          href={item.image}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1.5 backdrop-blur-2xs"
+                        >
+                          <span>View Official Trophy &amp; Certificate</span>
+                          <ExternalLink className="h-3.5 w-3.5 text-amber-400" />
+                        </a>
+                      </div>
+                    )}
 
                     {item.metric && (
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100/80 border border-purple-300 text-xs font-mono font-bold text-purple-900 mt-1">

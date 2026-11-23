@@ -7,6 +7,8 @@ export interface ExperienceItem {
   noticePeriod?: string;
   current?: boolean;
   client?: string;
+  award?: string;
+  awardImage?: string;
   projects?: string[];
   topSkills?: string[];
   environment: string[];
@@ -73,6 +75,8 @@ export interface AchievementItem {
   organization: string;
   metric: string;
   description: string;
+  image?: string;
+  badge?: string;
 }
 
 export const portfolioData = {
@@ -98,7 +102,7 @@ export const portfolioData = {
 
   stats: [
     { label: "Years Experience", value: "6+", subtext: "Full Stack & Cloud Architecture" },
-    { label: "AI & Cloud Certs", value: "5", subtext: "Google Cloud, Udemy, Jio & GenAI" },
+    { label: "Awards & Certs", value: "6", subtext: "MicroGenesis Trophy & 5 AI Certs" },
     { label: "Enterprise Projects", value: "7", subtext: "Defense, Industrial ERPs & Web Apps" },
     { label: "Notice Period", value: "1 Month", subtext: "Available for Immediate Joining" },
   ],
@@ -178,6 +182,8 @@ export const portfolioData = {
       noticePeriod: "1 Month Notice Period",
       current: true,
       client: "Aeronautical Development Agency (ADA)",
+      award: "🏆 Outstanding Performance Award (H1 2025-26) by Managing Director Manoj Tharian",
+      awardImage: "/certificates/outstand.jpg",
       projects: ["VCS (Video Conference System)", "PMS (Project Management System)"],
       topSkills: ["Python", "Django", "Flask", "React.js", "RESTful API", "MySQL", "Django REST API"],
       environment: [
@@ -483,6 +489,26 @@ export const portfolioData = {
 
   certifications: [
     {
+      id: "microgenesis-outstanding-performance",
+      title: "Outstanding Performance Award (H1 2025-26)",
+      issuer: "MicroGenesis TechSoft",
+      issuerBadge: "🏆 Corporate Award & Trophy",
+      date: "H1 2025-26",
+      certCode: "Rewards & Recognition (MD Honor)",
+      instructor: "Manoj Tharian (Managing Director)",
+      image: "/certificates/outstand.jpg",
+      highlights: [
+        "Awarded official crystal trophy and certificate for exceptional technical expertise",
+        "Demonstrated proactive ownership in mastering complex systems and delivering high-quality features",
+        "Resolved mission-critical issues and enhanced core application performance for defense deliverables",
+        "Officially commended by Managing Director Manoj Tharian for speed, accuracy, and excellence",
+      ],
+      skills: ["Technical Excellence", "Proactive Ownership", "Defense Deliverables", "System Performance"],
+      description:
+        "Presented in recognition of exceptional technical expertise, dedication, and proactive ownership. Demonstrated outstanding ability to quickly master complex systems, deliver high-quality features, resolve critical issues, and enhance application performance. Consistently contributed to project success through speed, accuracy, and a commitment to excellence.",
+      themeColor: "amber" as const,
+    },
+    {
       id: "udemy-coding-with-ai",
       title: "Coding With AI - Planning To Production",
       issuer: "Udemy",
@@ -583,6 +609,15 @@ export const portfolioData = {
   ],
 
   achievements: [
+    {
+      title: "Outstanding Performance Award (H1 2025-26)",
+      organization: "MicroGenesis TechSoft",
+      metric: "Crystal Trophy & Certificate",
+      image: "/certificates/outstand.jpg",
+      badge: "🏆 Managing Director Award",
+      description:
+        "Honored with the prestigious MicroGenesis Rewards & Recognition crystal trophy and certificate for exceptional technical expertise, dedication, and proactive ownership in mastering complex systems and delivering high-quality defense features with speed and excellence.",
+    },
     {
       title: "Defense & Aerospace Solution Delivery",
       organization: "Aeronautical Development Agency (ADA)",
