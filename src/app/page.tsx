@@ -12,7 +12,6 @@ import { ProjectsSection } from "@/components/projects-section";
 import { EducationAchievements } from "@/components/education-achievements";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
-import { CustomCursor } from "@/components/ui/custom-cursor";
 import { SceneNav } from "@/components/ui/scene-nav";
 import { MulticolorBackground } from "@/components/ui/multicolor-background";
 import { PortfolioProvider, usePortfolio } from "@/context/portfolio-context";
@@ -93,9 +92,6 @@ function PortfolioHome() {
     <div className="relative min-h-screen bg-slate-50 text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
       {/* ── Dynamic Multi-Color Combined Gradient & Office GIF Ambience Background ── */}
       <MulticolorBackground />
-
-      {/* ── Precision Custom Mouse Cursor ── */}
-      <CustomCursor />
 
       {/* ── Minimalist Luxury Floating Navigation ── */}
       <Navbar />

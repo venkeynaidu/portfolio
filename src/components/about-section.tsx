@@ -30,31 +30,31 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 const aboutOfficeGifs = [
   {
-    id: "workspace",
-    label: "💻 Tech Workspace",
-    gif: "/office/developer-workstation.gif",
-    role: "Senior Full Stack Dev Environment",
-    location: "Bengaluru, India (ADA Offsite)",
-  },
-  {
     id: "defense",
     label: "🛰️ Defense Mission Lab",
-    gif: "/office/cyber-defense.gif",
+    gif: "/office/aerospace_defense_env.gif",
     role: "Aeronautical Development Agency (ADA)",
     location: "Air-Gapped Aerospace Command",
   },
   {
-    id: "coding",
-    label: "⚡ Code & Architecture",
-    gif: "/office/software-engineering.gif",
-    role: "Python, Django, FastAPI & Kafka",
-    location: "Enterprise Cloud Microservices",
+    id: "tech_floor",
+    label: "🏭 Enterprise Tech Floor",
+    gif: "/office/tech_office_floor_env.gif",
+    role: "Enterprise ERP & Live Data Pipelines",
+    location: "Supply Chain Operations Hub",
   },
   {
-    id: "servers",
-    label: "⚙️ DevOps & Cloud",
-    gif: "/office/server-operations.gif",
-    role: "Docker, Kubernetes & AWS IAM Deployments",
+    id: "dev_agency",
+    label: "💻 Software Dev Agency",
+    gif: "/office/startup_tech_office_env.gif",
+    role: "Senior Full Stack Dev Environment",
+    location: "Bengaluru, India & Hybrid",
+  },
+  {
+    id: "corporate",
+    label: "🏢 Modern Corporate Office",
+    gif: "/office/modern_workplace_env.gif",
+    role: "Strategic Architecture & DevOps",
     location: "High-Availability Infrastructure",
   },
 ];
