@@ -61,8 +61,9 @@ export function CertificationsSection() {
   const [filter, setFilter] = useState<string>("all");
 
   const categories = [
-    { id: "all", label: "All Credentials (6)" },
+    { id: "all", label: "All Credentials (7)" },
     { id: "awards", label: "🏆 MicroGenesis Honor" },
+    { id: "gov", label: "🇮🇳 Govt & Skill India" },
     { id: "genai", label: "Generative AI & LLMs" },
     { id: "cloud", label: "Google Cloud & Enterprise" },
     { id: "tools", label: "Claude & AI Coding" },
@@ -72,6 +73,8 @@ export function CertificationsSection() {
     if (filter === "all") return true;
     if (filter === "awards")
       return cert.id === "microgenesis-outstanding-performance";
+    if (filter === "gov")
+      return cert.id === "skill-india-web-developer";
     if (filter === "genai")
       return (
         cert.id === "google-cloud-genai" ||

@@ -102,7 +102,7 @@ export const portfolioData = {
 
   stats: [
     { label: "Years Experience", value: "6+", subtext: "Full Stack & Cloud Architecture" },
-    { label: "Awards & Certs", value: "6", subtext: "MicroGenesis Trophy & 5 AI Certs" },
+    { label: "Awards & Certs", value: "7", subtext: "Govt Skill India, MicroGenesis & 5 AI Certs" },
     { label: "Enterprise Projects", value: "7", subtext: "Defense, Industrial ERPs & Web Apps" },
     { label: "Notice Period", value: "1 Month", subtext: "Available for Immediate Joining" },
   ],
@@ -507,6 +507,26 @@ export const portfolioData = {
       description:
         "Presented in recognition of exceptional technical expertise, dedication, and proactive ownership. Demonstrated outstanding ability to quickly master complex systems, deliver high-quality features, resolve critical issues, and enhance application performance. Consistently contributed to project success through speed, accuracy, and a commitment to excellence.",
       themeColor: "amber" as const,
+    },
+    {
+      id: "skill-india-web-developer",
+      title: "Web Developer (SSC/Q0503) - Skill Competency",
+      issuer: "Skill India · Govt of India & Centurion University",
+      issuerBadge: "🇮🇳 Skill India & Govt of India",
+      date: "April 16, 2021",
+      certCode: "CUDDUGKY32101188116",
+      instructor: "National Head, Skill Assessment & Certification",
+      image: "/certificates/skill-india-web-developer.jpg",
+      highlights: [
+        "Cleared government-certified assessment for Web Developer (SSC/Q0503) with Grade B",
+        "Confirming to National Skill Qualification Framework (NSQF)",
+        "Under Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY)",
+        "Completed at Trylogic Soft Solutions AP Private Limited",
+      ],
+      skills: ["Web Development", "Skill India", "Govt of India", "NSQF Framework", "Full Stack"],
+      description:
+        "Official Certificate of Skill Competency under the Ministry of Rural Development, Government of India, Skill India, and Centurion University of Technology & Management, certifying assessed competency in the role of professional Web Developer (SSC/Q0503).",
+      themeColor: "emerald" as const,
     },
     {
       id: "udemy-coding-with-ai",
