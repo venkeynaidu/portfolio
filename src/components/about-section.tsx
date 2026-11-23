@@ -30,9 +30,18 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 const aboutOfficeGifs = [
   {
+    id: "profile",
+    label: "👤 Profile Portrait",
+    gif: "/profile.jpg",
+    isProfile: true,
+    role: "Garaga Venkatesh · Senior Full Stack Engineer",
+    location: "Bengaluru, India · JNTUK B.Tech ECE (70%)",
+  },
+  {
     id: "defense",
     label: "🛰️ Defense Mission Lab",
     gif: "/office/aerospace_defense_env.gif",
+    isProfile: false,
     role: "Aeronautical Development Agency (ADA)",
     location: "Air-Gapped Aerospace Command",
   },
@@ -40,6 +49,7 @@ const aboutOfficeGifs = [
     id: "tech_floor",
     label: "🏭 Enterprise Tech Floor",
     gif: "/office/tech_office_floor_env.gif",
+    isProfile: false,
     role: "Enterprise ERP & Live Data Pipelines",
     location: "Supply Chain Operations Hub",
   },
@@ -47,6 +57,7 @@ const aboutOfficeGifs = [
     id: "dev_agency",
     label: "💻 Software Dev Agency",
     gif: "/office/startup_tech_office_env.gif",
+    isProfile: false,
     role: "Senior Full Stack Dev Environment",
     location: "Bengaluru, India & Hybrid",
   },
@@ -54,6 +65,7 @@ const aboutOfficeGifs = [
     id: "corporate",
     label: "🏢 Modern Corporate Office",
     gif: "/office/modern_workplace_env.gif",
+    isProfile: false,
     role: "Strategic Architecture & DevOps",
     location: "High-Availability Infrastructure",
   },
@@ -135,14 +147,18 @@ export function AboutSection() {
                 ))}
               </div>
 
-              {/* Office Animated Display */}
-              <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-slate-200 bg-black">
+              {/* Profile Portrait & Office Display */}
+              <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
                 <Image
                   src={selectedGif.gif}
                   alt={selectedGif.label}
                   fill
-                  className="object-cover object-center"
-                  unoptimized
+                  className={cn(
+                    "object-cover",
+                    selectedGif.isProfile ? "object-top" : "object-center"
+                  )}
+                  unoptimized={!selectedGif.isProfile}
+                  priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
@@ -42,8 +43,15 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-2.5 font-bold tracking-tight px-1 group"
         >
-          <div className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-purple-600 text-white font-mono text-xs shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
-            GV
+          <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full overflow-hidden border-2 border-sky-500 shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            <Image
+              src="/profile.jpg"
+              alt="Garaga Venkatesh"
+              fill
+              className="object-cover object-top"
+              priority
+            />
+            <span className="absolute bottom-0 right-0 h-2 w-2 rounded-full bg-emerald-500 ring-1.5 ring-white" />
           </div>
           <div className="flex flex-col text-left">
             <span className="text-xs font-bold tracking-tight text-slate-900 leading-tight">

@@ -35,9 +35,18 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 const officeTabs = [
   {
+    id: "profile",
+    label: "👤 Garaga Venkatesh",
+    gif: "/profile.jpg",
+    isProfile: true,
+    tag: "Senior Full Stack Engineer · 6+ Years Experience",
+    desc: "Python (Django, FastAPI), React.js, MySQL, Kafka, Docker & Kubernetes Specialist",
+  },
+  {
     id: "defense",
     label: "🛰️ Aerospace Defense Lab",
     gif: "/office/aerospace_defense_env.gif",
+    isProfile: false,
     tag: "Aeronautical Development Agency (ADA)",
     desc: "Air-gapped AI video conferencing with automated Whisper MoM",
   },
@@ -45,6 +54,7 @@ const officeTabs = [
     id: "floor",
     label: "🏭 Enterprise Tech Floor",
     gif: "/office/tech_office_floor_env.gif",
+    isProfile: false,
     tag: "ERP & Supply Chain Operations",
     desc: "Real-time production, hatchery logistics & automated data pipelines",
   },
@@ -52,6 +62,7 @@ const officeTabs = [
     id: "agency",
     label: "💻 Software Dev Agency",
     gif: "/office/startup_tech_office_env.gif",
+    isProfile: false,
     tag: "Full-Stack Web & Matchmaking",
     desc: "Agile developer workspaces, React UI and RESTful microservices",
   },
@@ -59,6 +70,7 @@ const officeTabs = [
     id: "workplace",
     label: "🏢 Modern Corporate Office",
     gif: "/office/modern_workplace_env.gif",
+    isProfile: false,
     tag: "High-Rise Strategy Hub",
     desc: "Collaborative enterprise workplace and strategic architecture",
   },
@@ -66,6 +78,7 @@ const officeTabs = [
     id: "workstation",
     label: "🖥️ Developer Workstation",
     gif: "/office/developer-workstation.gif",
+    isProfile: false,
     tag: "Full-Stack Dev Setup",
     desc: "Python (Django, FastAPI), React.js, MySQL, Kafka event processing",
   },
@@ -311,28 +324,45 @@ export function HeroSection() {
                   ))}
                 </div>
 
-                {/* Main Office GIF Frame */}
-                <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-200 bg-black">
+                {/* Main Showcase Frame (Profile Image or Company Environment GIF) */}
+                <div
+                  className={cn(
+                    "relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900 transition-all",
+                    activeTab.isProfile ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-video"
+                  )}
+                >
                   <Image
                     src={activeTab.gif}
                     alt={activeTab.label}
                     fill
-                    className="object-cover object-center"
-                    unoptimized
+                    className={cn(
+                      "object-cover",
+                      activeTab.isProfile ? "object-top" : "object-center"
+                    )}
+                    unoptimized={!activeTab.isProfile}
                     priority
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
 
-                  {/* Live Telemetry Pill */}
-                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-emerald-500/50 text-[11px] font-mono font-semibold text-emerald-300">
-                    <Activity className="h-3 w-3 text-emerald-400 animate-spin" />
-                    <span>LIVE // SPRINT WORKSPACE</span>
+                  {/* Top Status Badges */}
+                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-emerald-500/60 text-[11px] font-mono font-semibold text-emerald-300 shadow-sm">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                      </span>
+                      <span>{activeTab.isProfile ? "VERIFIED LEAD DEVELOPER" : "LIVE // SPRINT WORKSPACE"}</span>
+                    </div>
+
+                    <div className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-sky-400/40 text-[10px] font-mono font-semibold text-sky-200">
+                      {activeTab.isProfile ? "6+ YRS EXP" : "ADA DEFENSE & ERP"}
+                    </div>
                   </div>
 
                   {/* Bottom Caption Overlay */}
                   <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                    <div className="text-xs font-bold text-sky-300 font-mono">
-                      {activeTab.tag}
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-sky-300 font-mono">
+                      <span>{activeTab.tag}</span>
                     </div>
                     <div className="text-[12px] text-slate-200 leading-snug line-clamp-2">
                       {activeTab.desc}
@@ -340,19 +370,19 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                {/* Engineering Hub Live Metrics Bar */}
+                {/* Highlights Bar (Skills & Experience) */}
                 <div className="mt-3.5 grid grid-cols-3 gap-2 text-center pt-3 border-t border-slate-100">
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-xs font-bold text-sky-700 font-mono">Python/DRF</div>
-                    <div className="text-[10px] text-slate-600 font-medium">FastAPI &amp; MySQL</div>
+                    <div className="text-xs font-bold text-sky-700 font-mono">6+ Years Exp</div>
+                    <div className="text-[10px] text-slate-600 font-medium">Full Stack Lead</div>
                   </div>
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-xs font-bold text-emerald-700 font-mono">Kafka / MQ</div>
-                    <div className="text-[10px] text-slate-600 font-medium">Real-Time Events</div>
+                    <div className="text-xs font-bold text-emerald-700 font-mono">Python &amp; React</div>
+                    <div className="text-[10px] text-slate-600 font-medium">Django &bull; FastAPI</div>
                   </div>
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-xs font-bold text-purple-700 font-mono">Docker / K8s</div>
-                    <div className="text-[10px] text-slate-600 font-medium">Cloud Deployments</div>
+                    <div className="text-xs font-bold text-purple-700 font-mono">7 Systems</div>
+                    <div className="text-[10px] text-slate-600 font-medium">Shipped to Prod</div>
                   </div>
                 </div>
               </div>

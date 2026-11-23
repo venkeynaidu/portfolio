@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -96,6 +97,29 @@ export function ContactSection() {
                 <UserCheck className="h-3 w-3" />
                 Verified
               </Badge>
+            </div>
+
+            {/* Profile Avatar Header Tile */}
+            <div className="flex items-center gap-3.5 p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+              <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-sky-500 shrink-0">
+                <Image
+                  src="/profile.jpg"
+                  alt="Garaga Venkatesh"
+                  fill
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-extrabold text-slate-900 truncate">
+                  {portfolioData.personal.name}
+                </div>
+                <div className="text-[11px] text-sky-700 font-semibold truncate">
+                  {portfolioData.personal.title}
+                </div>
+                <div className="text-[10px] text-slate-500 font-mono">
+                  {portfolioData.personal.location} &bull; {portfolioData.personal.noticePeriod}
+                </div>
+              </div>
             </div>
 
             {/* LinkedIn Profile Tile */}
