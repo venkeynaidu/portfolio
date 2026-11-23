@@ -35,13 +35,6 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 const officeTabs = [
   {
-    id: "boardroom",
-    label: "🏢 Executive Boardroom",
-    gif: "/executive-office-bg.jpg",
-    tag: "High-Rise Headquarters & Strategy",
-    desc: "Executive glass conference boardroom overlooking city skyline with collaborative architecture",
-  },
-  {
     id: "workstation",
     label: "🖥️ Dev Workstation",
     gif: "/office/developer-workstation.gif",
@@ -49,25 +42,32 @@ const officeTabs = [
     desc: "Python (Django, FastAPI), React.js, MySQL, Kafka event processing",
   },
   {
-    id: "command",
-    label: "🛰️ ADA Command Deck",
-    gif: "/office/command-center.gif",
+    id: "cyber",
+    label: "🛰️ Cyber Defense Lab",
+    gif: "/office/cyber-defense.gif",
     tag: "Aeronautical Development Agency",
     desc: "Air-gapped AI video conferencing with automated Whisper MoM",
   },
   {
-    id: "team",
-    label: "👥 Agile Collaboration",
-    gif: "/office/team-collaboration.gif",
-    tag: "Sprint Engineering",
-    desc: "Cross-functional Agile workflows, ticket management & CI/CD",
+    id: "enterprise",
+    label: "🏭 Enterprise ERP Hub",
+    gif: "/office/enterprise-data.gif",
+    tag: "Supply Chain & Telemetry",
+    desc: "Real-time production, hatchery logistics & automated pipelines",
   },
   {
-    id: "multiscreen",
-    label: "📊 Operations Center",
-    gif: "/office/multi-monitor.gif",
-    tag: "High-Throughput Analytics",
-    desc: "Real-time production, hatchery logistics & recycling pipelines",
+    id: "software",
+    label: "💻 Software Studio",
+    gif: "/office/software-engineering.gif",
+    tag: "Agile Sprint Engineering",
+    desc: "Full-stack web architecture, React UI and RESTful microservices",
+  },
+  {
+    id: "coding",
+    label: "⚡ Coding Flow",
+    gif: "/office/coding-flow.gif",
+    tag: "Deep Focus Engineering",
+    desc: "Continuous integration, clean code craftsmanship and testing",
   },
 ];
 

@@ -30,25 +30,25 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 const aboutOfficeGifs = [
   {
-    id: "boardroom",
-    label: "🏢 Glass Boardroom",
-    gif: "/executive-office-bg.jpg",
-    role: "Executive Headquarters & Strategy",
-    location: "High-Rise Headquarters Hub",
-  },
-  {
     id: "workspace",
     label: "💻 Tech Workspace",
-    gif: "/office/tech-workspace.gif",
+    gif: "/office/developer-workstation.gif",
     role: "Senior Full Stack Dev Environment",
     location: "Bengaluru, India (ADA Offsite)",
   },
   {
+    id: "defense",
+    label: "🛰️ Defense Mission Lab",
+    gif: "/office/cyber-defense.gif",
+    role: "Aeronautical Development Agency (ADA)",
+    location: "Air-Gapped Aerospace Command",
+  },
+  {
     id: "coding",
     label: "⚡ Code & Architecture",
-    gif: "/office/office-desk-coding.gif",
-    role: "Python, Django & Kafka Event Streaming",
-    location: "Enterprise Cloud Hub",
+    gif: "/office/software-engineering.gif",
+    role: "Python, Django, FastAPI & Kafka",
+    location: "Enterprise Cloud Microservices",
   },
   {
     id: "servers",

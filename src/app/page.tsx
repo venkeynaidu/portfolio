@@ -14,8 +14,7 @@ import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 import { CustomCursor } from "@/components/ui/custom-cursor";
 import { SceneNav } from "@/components/ui/scene-nav";
-import { PersistentCanvas } from "@/components/3d/persistent-canvas";
-import { CinematicOverlay } from "@/components/ui/cinematic-overlay";
+import { MulticolorBackground } from "@/components/ui/multicolor-background";
 import { PortfolioProvider, usePortfolio } from "@/context/portfolio-context";
 
 if (typeof window !== "undefined") {
@@ -92,25 +91,8 @@ function PortfolioHome() {
 
   return (
     <div className="relative min-h-screen bg-slate-50 text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
-      {/* ── Realistic Executive Office Environment Backdrop (Matches Reference Architecture) ── */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.22] filter blur-[0.5px] transform scale-[1.02]"
-          style={{ backgroundImage: `url('/executive-conference-room.jpg')` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/40 to-slate-50/80" />
-      </div>
-
-      {/* ── Persistent 3D Cinematic Developer Experience Stage (60 FPS Locked) ── */}
-      <PersistentCanvas
-        sceneIndex={activeScene}
-        scrollProgress={scrollProgress}
-        activeProjectWorld={activeProjectWorld}
-        activeCompanyOffice={activeCompanyOffice}
-      />
-
-      {/* ── Documentary Cinematic Film Bars & Lower-Third Chapter Cards ── */}
-      <CinematicOverlay />
+      {/* ── Dynamic Multi-Color Combined Gradient & Office GIF Ambience Background ── */}
+      <MulticolorBackground />
 
       {/* ── Precision Custom Mouse Cursor ── */}
       <CustomCursor />

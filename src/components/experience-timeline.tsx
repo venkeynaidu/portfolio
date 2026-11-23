@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -28,7 +29,9 @@ const companyOfficeVisuals: Record<
   CompanyOfficeKey,
   {
     gif: string;
+    altGif?: string;
     label: string;
+    altLabel?: string;
     cardClass: string;
     badgeColor: string;
     titleColor: string;
@@ -36,24 +39,30 @@ const companyOfficeVisuals: Record<
   }
 > = {
   microgenesis: {
-    gif: "/office/command-center.gif",
+    gif: "/office/cyber-defense.gif",
+    altGif: "/office/server-operations.gif",
     label: "🛰️ ADA Defense Command Lab",
+    altLabel: "🖥️ Server Operations & Telemetry",
     cardClass: "vibrant-card-cyan",
     badgeColor: "border-sky-300 bg-sky-100/90 text-sky-800",
     titleColor: "text-sky-700",
     subheading: "Aeronautical Development Agency // Secure Air-Gapped Network",
   },
   tulasi: {
-    gif: "/office/office-desk-coding.gif",
+    gif: "/office/enterprise-data.gif",
+    altGif: "/office/developer-workstation.gif",
     label: "🏭 Enterprise ERP & Logistics Hub",
+    altLabel: "💻 Dev Workstation & Pipelines",
     cardClass: "vibrant-card-emerald",
     badgeColor: "border-emerald-300 bg-emerald-100/90 text-emerald-800",
     titleColor: "text-emerald-700",
     subheading: "Godrej Foods, Central Poultry & SBL Enterprises // Supply Chain Operations",
   },
   arowana: {
-    gif: "/office/team-collaboration.gif",
+    gif: "/office/software-engineering.gif",
+    altGif: "/office/coding-flow.gif",
     label: "💻 Web Dev & E-Commerce Studio",
+    altLabel: "⚡ Agile Coding Flow",
     cardClass: "vibrant-card-purple",
     badgeColor: "border-purple-300 bg-purple-100/90 text-purple-800",
     titleColor: "text-purple-700",
@@ -63,6 +72,12 @@ const companyOfficeVisuals: Record<
 
 export function ExperienceTimeline() {
   const { activeCompanyOffice, setActiveCompanyOffice } = usePortfolio();
+  const [altViewMap, setAltViewMap] = useState<Record<string, boolean>>({});
+
+  const toggleAltView = (compKey: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setAltViewMap((prev) => ({ ...prev, [compKey]: !prev[compKey] }));
+  };
 
   return (
     <section id="experience" className="py-24 px-6 max-w-6xl mx-auto border-t border-slate-200/80 relative bg-transparent">
@@ -140,40 +155,62 @@ export function ExperienceTimeline() {
                     )}
                   >
                     {/* Company Office GIF Banner */}
-                    <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-black border-b border-slate-200">
-                      <Image
-                        src={visual.gif}
-                        alt={visual.label}
-                        fill
-                        className="object-cover object-center"
-                        unoptimized
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                    {(() => {
+                      const isAlt = !!altViewMap[compKey];
+                      const activeGif = isAlt && visual.altGif ? visual.altGif : visual.gif;
+                      const activeLabel = isAlt && visual.altLabel ? visual.altLabel : visual.label;
 
-                      {/* Top Status Badges */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between flex-wrap gap-2">
-                        <span className={cn("px-2.5 py-1 rounded-full text-xs font-mono font-semibold border flex items-center gap-1.5 shadow-sm", visual.badgeColor)}>
-                          <Activity className="h-3 w-3 animate-pulse" />
-                          <span>{visual.label}</span>
-                        </span>
+                      return (
+                        <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-black border-b border-slate-200">
+                          <Image
+                            src={activeGif}
+                            alt={activeLabel}
+                            fill
+                            className="object-cover object-center"
+                            unoptimized
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
 
-                        {item.current && (
-                          <Badge className="bg-emerald-600 text-white border-0 text-xs font-mono font-semibold shadow-sm">
-                            Present Active Role
-                          </Badge>
-                        )}
-                      </div>
+                          {/* Top Status Badges */}
+                          <div className="absolute top-3 left-3 right-3 flex items-center justify-between flex-wrap gap-2">
+                            <span className={cn("px-2.5 py-1 rounded-full text-xs font-mono font-semibold border flex items-center gap-1.5 shadow-sm", visual.badgeColor)}>
+                              <Activity className="h-3 w-3 animate-pulse" />
+                              <span>{activeLabel}</span>
+                            </span>
 
-                      {/* Bottom Title inside Banner */}
-                      <div className="absolute bottom-3 left-4 right-4 text-white">
-                        <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                          {item.role}
+                            <div className="flex items-center gap-1.5">
+                              {visual.altGif && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => toggleAltView(compKey, e)}
+                                  className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-white/90 hover:bg-white text-slate-800 border border-slate-300 shadow-sm transition-all flex items-center gap-1.5 backdrop-blur-xs cursor-pointer"
+                                  title="Switch Office View"
+                                >
+                                  <Eye className="h-3 w-3 text-sky-600" />
+                                  <span>{isAlt ? "View 1" : "Switch View"}</span>
+                                </button>
+                              )}
+
+                              {item.current && (
+                                <Badge className="bg-emerald-600 text-white border-0 text-xs font-mono font-semibold shadow-sm">
+                                  Present Active Role
+                                </Badge>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Bottom Title inside Banner */}
+                          <div className="absolute bottom-3 left-4 right-4 text-white">
+                            <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                              {item.role}
+                            </div>
+                            <div className="text-xs font-medium text-slate-200">
+                              {item.company} &bull; {item.location}
+                            </div>
+                          </div>
                         </div>
-                        <div className="text-xs font-medium text-slate-200">
-                          {item.company} &bull; {item.location}
-                        </div>
-                      </div>
-                    </div>
+                      );
+                    })()}
 
                     <CardContent className="p-6 sm:p-8 space-y-5 bg-white">
                       {/* Header Row: Company from Left, Dates from Right */}
