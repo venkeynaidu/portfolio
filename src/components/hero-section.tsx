@@ -43,6 +43,14 @@ const officeTabs = [
     desc: "Python (Django, FastAPI), React.js, MySQL, Kafka, Docker & Kubernetes Specialist",
   },
   {
+    id: "software_company",
+    label: "💻 Software Company Devs",
+    gif: "/office/software-engineering.gif",
+    isProfile: false,
+    tag: "Software Engineering & Production Sprints",
+    desc: "Collaborative engineering team developing high-performance web systems",
+  },
+  {
     id: "defense",
     label: "🛰️ Aerospace Defense Lab",
     gif: "/office/aerospace_defense_env.gif",
@@ -60,19 +68,11 @@ const officeTabs = [
   },
   {
     id: "agency",
-    label: "💻 Software Dev Agency",
+    label: "🚀 Agile Studio",
     gif: "/office/startup_tech_office_env.gif",
     isProfile: false,
     tag: "Full-Stack Web & Matchmaking",
     desc: "Agile developer workspaces, React UI and RESTful microservices",
-  },
-  {
-    id: "workplace",
-    label: "🏢 Modern Corporate Office",
-    gif: "/office/modern_workplace_env.gif",
-    isProfile: false,
-    tag: "High-Rise Strategy Hub",
-    desc: "Collaborative enterprise workplace and strategic architecture",
   },
   {
     id: "workstation",
@@ -324,8 +324,8 @@ export function HeroSection() {
                 {/* Main Showcase Frame (Profile Image or Company Environment GIF) */}
                 <div
                   className={cn(
-                    "relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900 transition-all",
-                    activeTab.isProfile ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-video"
+                    "relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900 transition-all shadow-inner",
+                    activeTab.isProfile ? "aspect-[3/4] sm:aspect-[4/5] max-h-[520px]" : "aspect-video"
                   )}
                 >
                   <Image
@@ -334,7 +334,7 @@ export function HeroSection() {
                     fill
                     className={cn(
                       "object-cover",
-                      activeTab.isProfile ? "object-top" : "object-center"
+                      activeTab.isProfile ? "object-[center_18%]" : "object-center"
                     )}
                     unoptimized={!activeTab.isProfile}
                     priority

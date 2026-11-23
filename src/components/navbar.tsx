@@ -48,7 +48,7 @@ export function Navbar() {
               src="/profile.jpg"
               alt="Garaga Venkatesh"
               fill
-              className="object-cover object-top"
+              className="object-cover object-[center_20%]"
               priority
             />
             <span className="absolute bottom-0 right-0 h-2 w-2 rounded-full bg-emerald-500 ring-1.5 ring-white" />

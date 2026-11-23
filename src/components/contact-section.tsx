@@ -106,7 +106,7 @@ export function ContactSection() {
                   src="/profile.jpg"
                   alt="Garaga Venkatesh"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-[center_20%]"
                 />
               </div>
               <div className="min-w-0">

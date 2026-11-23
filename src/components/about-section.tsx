@@ -38,6 +38,14 @@ const aboutOfficeGifs = [
     location: "Bengaluru, India · JNTUK B.Tech ECE (70%)",
   },
   {
+    id: "software_company",
+    label: "💻 Software Company",
+    gif: "/office/software-engineering.gif",
+    isProfile: false,
+    role: "Full-Stack Development & Architecture",
+    location: "Software Engineering Office Hub",
+  },
+  {
     id: "defense",
     label: "🛰️ Defense Mission Lab",
     gif: "/office/aerospace_defense_env.gif",
@@ -55,19 +63,11 @@ const aboutOfficeGifs = [
   },
   {
     id: "dev_agency",
-    label: "💻 Software Dev Agency",
+    label: "🚀 Agile Studio",
     gif: "/office/startup_tech_office_env.gif",
     isProfile: false,
     role: "Senior Full Stack Dev Environment",
     location: "Bengaluru, India & Hybrid",
-  },
-  {
-    id: "corporate",
-    label: "🏢 Modern Corporate Office",
-    gif: "/office/modern_workplace_env.gif",
-    isProfile: false,
-    role: "Strategic Architecture & DevOps",
-    location: "High-Availability Infrastructure",
   },
 ];
 
@@ -148,14 +148,19 @@ export function AboutSection() {
               </div>
 
               {/* Profile Portrait & Office Display */}
-              <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+              <div
+                className={cn(
+                  "relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900 transition-all shadow-inner",
+                  selectedGif.isProfile ? "aspect-[3/4] sm:aspect-[4/5] max-h-[500px]" : "aspect-[4/3]"
+                )}
+              >
                 <Image
                   src={selectedGif.gif}
                   alt={selectedGif.label}
                   fill
                   className={cn(
                     "object-cover",
-                    selectedGif.isProfile ? "object-top" : "object-center"
+                    selectedGif.isProfile ? "object-[center_18%]" : "object-center"
                   )}
                   unoptimized={!selectedGif.isProfile}
                   priority

@@ -24,10 +24,12 @@ import { getCompanyOffice } from "@/lib/world-mapping";
 import { cn } from "@/lib/utils";
 import { SlideIn } from "@/components/ui/slide-in";
 
-// Company-specific office GIFs and vibrant branding
+// Company-specific office GIFs, logos, and vibrant branding
 const companyOfficeVisuals: Record<
   CompanyOfficeKey,
   {
+    logo: string;
+    clientLogo?: string;
     gif: string;
     altGif?: string;
     label: string;
@@ -39,6 +41,8 @@ const companyOfficeVisuals: Record<
   }
 > = {
   microgenesis: {
+    logo: "/logos/microgenesis.png",
+    clientLogo: "/logos/ada-defense.png",
     gif: "/office/aerospace_defense_env.gif",
     altGif: "/office/mission_control_env.gif",
     label: "🛰️ Aeronautical Defense Mission Lab",
@@ -49,6 +53,7 @@ const companyOfficeVisuals: Record<
     subheading: "Aeronautical Development Agency (ADA) // Secure Defense Software Lab",
   },
   tulasi: {
+    logo: "/logos/tulasi.png",
     gif: "/office/tech_office_floor_env.gif",
     altGif: "/office/enterprise_software_env.gif",
     label: "🏭 Enterprise Tech Operations Floor",
@@ -59,9 +64,10 @@ const companyOfficeVisuals: Record<
     subheading: "Godrej Foods, Central Poultry & SBL Enterprises // Supply Chain ERP",
   },
   arowana: {
-    gif: "/office/startup_tech_office_env.gif",
-    altGif: "/office/modern_workplace_env.gif",
-    label: "💻 Software Engineering Agency",
+    logo: "/logos/arowana.svg",
+    gif: "/office/software-engineering.gif",
+    altGif: "/office/startup_tech_office_env.gif",
+    label: "💻 Software Company Developers",
     altLabel: "🏢 Modern Developer Workspace",
     cardClass: "vibrant-card-purple",
     badgeColor: "border-purple-300 bg-purple-100/90 text-purple-800",
@@ -213,25 +219,61 @@ export function ExperienceTimeline() {
                     })()}
 
                     <CardContent className="p-6 sm:p-8 space-y-5 bg-white">
-                      {/* Header Row: Company from Left, Dates from Right */}
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
-                        <div>
-                          <div className="flex items-center gap-2 text-slate-800 font-semibold text-sm flex-wrap">
-                            <div className="flex items-center gap-1.5">
-                              <Building className="h-4 w-4 shrink-0 text-sky-600" />
-                              <span className="text-slate-900 font-bold">{item.company}</span>
+                      {/* Header Row: Company Logos + Details from Left, Dates from Right */}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                        <div className="flex items-center gap-3.5 flex-wrap">
+                          {/* Company Official Logo */}
+                          {visual.logo && (
+                            <div className="h-11 px-3 py-1 rounded-xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0">
+                              <Image
+                                src={visual.logo}
+                                alt={`${item.company} logo`}
+                                width={110}
+                                height={36}
+                                className="max-h-8 w-auto object-contain"
+                                unoptimized
+                              />
                             </div>
-                            <span className="text-slate-400 hidden sm:inline">&bull;</span>
-                            <span className="text-slate-600 text-xs flex items-center gap-1 font-normal">
-                              <MapPin className="h-3.5 w-3.5 text-emerald-600" />
-                              {item.location}
-                            </span>
+                          )}
+
+                          {/* Client / Defense Partner Logo if applicable */}
+                          {visual.clientLogo && (
+                            <div
+                              className="h-11 px-3 py-1 rounded-xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0"
+                              title={item.client || "Client"}
+                            >
+                              <Image
+                                src={visual.clientLogo}
+                                alt={item.client || "Client logo"}
+                                width={110}
+                                height={36}
+                                className="max-h-8 w-auto object-contain"
+                                unoptimized
+                              />
+                            </div>
+                          )}
+
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-slate-950 font-extrabold text-base sm:text-lg tracking-tight">
+                                {item.company}
+                              </span>
+                              {item.current && (
+                                <Badge className="bg-emerald-600 text-white text-[10px] font-mono px-2 py-0.5 shadow-2xs">
+                                  Current Active
+                                </Badge>
+                              )}
+                            </div>
+                            <div className="text-slate-600 text-xs flex items-center gap-1.5 font-medium mt-0.5">
+                              <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                              <span>{item.location}</span>
+                            </div>
                           </div>
                         </div>
 
                         <div className="flex flex-col sm:items-end gap-1 shrink-0 self-start sm:self-auto">
-                          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-700 font-mono font-medium">
-                            <Calendar className="h-3.5 w-3.5 text-sky-600" />
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-800 font-mono font-semibold shadow-2xs">
+                            <Calendar className="h-3.5 w-3.5 text-sky-600 shrink-0" />
                             <span>{item.period}</span>
                           </div>
                           {item.duration && (
