@@ -12,7 +12,6 @@ import { ProjectsSection } from "@/components/projects-section";
 import { EducationAchievements } from "@/components/education-achievements";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
-import { SceneNav } from "@/components/ui/scene-nav";
 import { MulticolorBackground } from "@/components/ui/multicolor-background";
 import { PortfolioProvider, usePortfolio } from "@/context/portfolio-context";
 
@@ -95,9 +94,6 @@ function PortfolioHome() {
 
       {/* ── Minimalist Luxury Floating Navigation ── */}
       <Navbar />
-
-      {/* ── Side Scene Navigation & Progress Track ── */}
-      <SceneNav activeScene={activeScene} scrollProgress={scrollProgress} />
 
       {/* ── Interactive Content Storyboard Sections ── */}
       <main className="relative z-10 pointer-events-auto">

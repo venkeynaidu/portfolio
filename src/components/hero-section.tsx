@@ -317,9 +317,6 @@ export function HeroSection() {
                       )}
                     >
                       <span>{tab.label}</span>
-                      {activeTab.id === tab.id && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-sky-200 animate-pulse" />
-                      )}
                     </button>
                   ))}
                 </div>
