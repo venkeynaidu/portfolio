@@ -21,6 +21,7 @@ import { portfolioData } from "@/data/portfolio-data";
 import { usePortfolio, CompanyOfficeKey } from "@/context/portfolio-context";
 import { getCompanyOffice } from "@/lib/world-mapping";
 import { cn } from "@/lib/utils";
+import { SlideIn } from "@/components/ui/slide-in";
 
 // Company-specific office GIFs and vibrant branding
 const companyOfficeVisuals: Record<
@@ -65,38 +66,45 @@ export function ExperienceTimeline() {
 
   return (
     <section id="experience" className="py-24 px-6 max-w-6xl mx-auto border-t border-slate-200/80 relative bg-transparent">
+      {/* Header enters from LEFT, Switcher from RIGHT */}
       <div className="flex flex-col items-center text-center mb-12">
-        <Badge variant="outline" className="mb-3 font-mono text-xs border-sky-300 text-sky-800 bg-sky-50 px-3.5 py-1">
-          Scene 04 // Company Experience &amp; Tech Workspaces
-        </Badge>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-          Professional Work Experience
-        </h2>
-        <p className="text-slate-600 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
-          6 years architecting mission-critical defense command systems, agri-industrial supply chain ERPs, and high-performance web applications.
-        </p>
+        <SlideIn direction="left" distance={80}>
+          <Badge variant="outline" className="mb-3 font-mono text-xs border-sky-300 text-sky-800 bg-sky-50 px-3.5 py-1">
+            Scene 04 // Company Experience &amp; Tech Workspaces
+          </Badge>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Professional Work Experience
+          </h2>
+        </SlideIn>
+        <SlideIn direction="right" distance={80} delay={0.1}>
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
+            6+ years architecting mission-critical defense command systems, agri-industrial supply chain ERPs, and high-performance web applications.
+          </p>
+        </SlideIn>
 
         {/* Office Environment Switcher */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-6 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 max-w-2xl">
-          {[
-            { key: "microgenesis" as CompanyOfficeKey, label: "🛰️ MicroGenesis (Defense ADA Lab)" },
-            { key: "tulasi" as CompanyOfficeKey, label: "🏭 Tulasi Technologies (ERP Operations)" },
-            { key: "arowana" as CompanyOfficeKey, label: "💻 Arowana (Dev Studio)" },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => setActiveCompanyOffice(tab.key)}
-              className={cn(
-                "px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5",
-                activeCompanyOffice === tab.key
-                  ? "bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-md scale-105"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
-              )}
-            >
-              <span>{tab.label}</span>
-            </button>
-          ))}
-        </div>
+        <SlideIn direction="left" distance={60} delay={0.15}>
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-6 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 max-w-2xl">
+            {[
+              { key: "microgenesis" as CompanyOfficeKey, label: "🛰️ MicroGenesis (Defense ADA Lab)" },
+              { key: "tulasi" as CompanyOfficeKey, label: "🏭 Tulasi Technologies (ERP Operations)" },
+              { key: "arowana" as CompanyOfficeKey, label: "💻 Arowana (Dev Studio)" },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() => setActiveCompanyOffice(tab.key)}
+                className={cn(
+                  "px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5",
+                  activeCompanyOffice === tab.key
+                    ? "bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-md scale-105"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+                )}
+              >
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+        </SlideIn>
       </div>
 
       <div className="relative border-l-2 border-sky-400 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-14">
@@ -104,16 +112,10 @@ export function ExperienceTimeline() {
           const compKey = getCompanyOffice(item);
           const isSelected = activeCompanyOffice === compKey;
           const visual = companyOfficeVisuals[compKey] || companyOfficeVisuals.microgenesis;
+          const cardDirection = idx % 2 === 0 ? "left" : "right";
 
           return (
-            <motion.div
-              key={item.company + item.period}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.12, duration: 0.5 }}
-              className="relative group"
-            >
+            <div key={item.company + item.period} className="relative group">
               {/* Timeline Marker Node */}
               <div className="absolute -left-[33px] sm:-left-[49px] top-1.5 flex h-5 w-5 items-center justify-center">
                 <span
@@ -128,180 +130,162 @@ export function ExperienceTimeline() {
                 </span>
               </div>
 
-              <motion.div
-                viewport={{ amount: 0.3 }}
-                onViewportEnter={() => setActiveCompanyOffice(compKey)}
-              >
-                <Card
-                  onClick={() => setActiveCompanyOffice(compKey)}
-                  className={cn(
-                    "transition-all duration-300 overflow-hidden shadow-md hover:shadow-xl cursor-pointer bg-white border",
-                    isSelected ? "ring-2 ring-sky-500 border-sky-500" : "border-slate-200"
-                  )}
-                >
-                  {/* Company Office GIF Banner */}
-                  <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-black border-b border-slate-200">
-                    <Image
-                      src={visual.gif}
-                      alt={visual.label}
-                      fill
-                      className="object-cover object-center"
-                      unoptimized
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+              <SlideIn direction={cardDirection} distance={90} delay={0.08 * idx}>
+                <div onMouseEnter={() => setActiveCompanyOffice(compKey)}>
+                  <Card
+                    onClick={() => setActiveCompanyOffice(compKey)}
+                    className={cn(
+                      "transition-all duration-300 overflow-hidden shadow-md hover:shadow-xl cursor-pointer bg-white border",
+                      isSelected ? "ring-2 ring-sky-500 border-sky-500" : "border-slate-200"
+                    )}
+                  >
+                    {/* Company Office GIF Banner */}
+                    <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-black border-b border-slate-200">
+                      <Image
+                        src={visual.gif}
+                        alt={visual.label}
+                        fill
+                        className="object-cover object-center"
+                        unoptimized
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-                    {/* Top Status Badges */}
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between flex-wrap gap-2">
-                      <span className={cn("px-2.5 py-1 rounded-full text-xs font-mono font-semibold border flex items-center gap-1.5 shadow-sm", visual.badgeColor)}>
-                        <Activity className="h-3 w-3 animate-pulse" />
-                        <span>{visual.label}</span>
-                      </span>
+                      {/* Top Status Badges */}
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between flex-wrap gap-2">
+                        <span className={cn("px-2.5 py-1 rounded-full text-xs font-mono font-semibold border flex items-center gap-1.5 shadow-sm", visual.badgeColor)}>
+                          <Activity className="h-3 w-3 animate-pulse" />
+                          <span>{visual.label}</span>
+                        </span>
 
-                      {item.current && (
-                        <Badge className="bg-emerald-600 text-white border-0 text-xs font-mono font-semibold shadow-sm">
-                          Present Active Role
-                        </Badge>
-                      )}
-                    </div>
-
-                    {/* Bottom Title inside Banner */}
-                    <div className="absolute bottom-3 left-4 right-4 text-white">
-                      <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                        {item.role}
-                      </div>
-                      <div className="text-xs font-medium text-slate-200">
-                        {item.company} &bull; {item.location}
-                      </div>
-                    </div>
-                  </div>
-
-                  <CardContent className="p-6 sm:p-8 space-y-5 bg-white">
-                    {/* Header Row */}
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
-                      <div>
-                        <div className="flex items-center gap-2 text-slate-800 font-semibold text-sm flex-wrap">
-                          <div className="flex items-center gap-1.5">
-                            <Building className="h-4 w-4 shrink-0 text-sky-600" />
-                            <span className="text-slate-900 font-bold">{item.company}</span>
-                          </div>
-                          <span className="text-slate-400 hidden sm:inline">&bull;</span>
-                          <span className="text-slate-600 text-xs flex items-center gap-1 font-normal">
-                            <MapPin className="h-3.5 w-3.5 text-emerald-600" />
-                            {item.location}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col sm:items-end gap-1 shrink-0 self-start sm:self-auto">
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-700 font-mono font-medium">
-                          <Calendar className="h-3.5 w-3.5 text-sky-600" />
-                          <span>{item.period}</span>
-                        </div>
-                        {item.duration && (
-                          <span className="text-xs text-slate-500 font-mono pr-2 font-medium">
-                            {item.duration}
-                          </span>
+                        {item.current && (
+                          <Badge className="bg-emerald-600 text-white border-0 text-xs font-mono font-semibold shadow-sm">
+                            Present Active Role
+                          </Badge>
                         )}
                       </div>
+
+                      {/* Bottom Title inside Banner */}
+                      <div className="absolute bottom-3 left-4 right-4 text-white">
+                        <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                          {item.role}
+                        </div>
+                        <div className="text-xs font-medium text-slate-200">
+                          {item.company} &bull; {item.location}
+                        </div>
+                      </div>
                     </div>
 
-                    {/* Client / Organization Scope */}
-                    {item.client && (
-                      <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 flex-wrap">
-                        <span className="font-bold text-sky-700">Client / Industry:</span>
-                        <span className="font-medium text-slate-800">{item.client}</span>
-                      </div>
-                    )}
+                    <CardContent className="p-6 sm:p-8 space-y-5 bg-white">
+                      {/* Header Row: Company from Left, Dates from Right */}
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
+                        <div>
+                          <div className="flex items-center gap-2 text-slate-800 font-semibold text-sm flex-wrap">
+                            <div className="flex items-center gap-1.5">
+                              <Building className="h-4 w-4 shrink-0 text-sky-600" />
+                              <span className="text-slate-900 font-bold">{item.company}</span>
+                            </div>
+                            <span className="text-slate-400 hidden sm:inline">&bull;</span>
+                            <span className="text-slate-600 text-xs flex items-center gap-1 font-normal">
+                              <MapPin className="h-3.5 w-3.5 text-emerald-600" />
+                              {item.location}
+                            </span>
+                          </div>
+                        </div>
 
-                    {/* Projects Pill Tags */}
-                    {item.projects && item.projects.length > 0 && (
-                      <div className="flex items-center gap-2 flex-wrap pt-0.5">
-                        <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                          <FolderGit2 className="h-3.5 w-3.5 text-indigo-600" />
-                          Projects:
-                        </span>
-                        {item.projects.map((proj) => (
-                          <span
-                            key={proj}
-                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 shadow-2xs"
-                          >
-                            {proj}
+                        <div className="flex flex-col sm:items-end gap-1 shrink-0 self-start sm:self-auto">
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-700 font-mono font-medium">
+                            <Calendar className="h-3.5 w-3.5 text-sky-600" />
+                            <span>{item.period}</span>
+                          </div>
+                          {item.duration && (
+                            <span className="text-xs text-slate-500 font-mono pr-2 font-medium">
+                              {item.duration}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Client / Organization Scope */}
+                      {item.client && (
+                        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 flex-wrap">
+                          <span className="font-bold text-sky-700">Client / Industry:</span>
+                          <span className="font-medium text-slate-800">{item.client}</span>
+                        </div>
+                      )}
+
+                      {/* Projects Pill Tags */}
+                      {item.projects && item.projects.length > 0 && (
+                        <div className="flex items-center gap-2 flex-wrap pt-0.5">
+                          <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                            <FolderGit2 className="h-3.5 w-3.5 text-indigo-600" />
+                            Projects:
                           </span>
-                        ))}
-                      </div>
-                    )}
+                          {item.projects.map((proj) => (
+                            <span
+                              key={proj}
+                              className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 shadow-2xs"
+                            >
+                              {proj}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
-                    {/* Top Skills Tag Row */}
-                    {item.topSkills && item.topSkills.length > 0 && (
-                      <div className="flex items-center gap-2 flex-wrap bg-slate-50 p-3 rounded-xl border border-slate-200">
-                        <span className="text-xs font-bold text-sky-700 flex items-center gap-1 shrink-0">
-                          <Sparkles className="h-3.5 w-3.5 text-sky-600" />
-                          Top 5 key skills:
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
+                      {/* Top Skills Tag Row */}
+                      {item.topSkills && item.topSkills.length > 0 && (
+                        <div className="flex items-center gap-2 flex-wrap bg-slate-50 p-3 rounded-xl border border-slate-200">
+                          <span className="text-xs font-bold text-sky-700 flex items-center gap-1 shrink-0">
+                            <Sparkles className="h-3.5 w-3.5 text-sky-600" />
+                            Top 5 key skills:
+                          </span>
                           {item.topSkills.map((sk) => (
                             <span
                               key={sk}
-                              className="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-white text-slate-800 border border-slate-200 shadow-2xs"
+                              className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-white border border-slate-200 text-slate-800 shadow-2xs"
                             >
                               {sk}
                             </span>
                           ))}
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    {/* Authentic Description */}
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                      {item.description}
-                    </p>
-
-                    {/* Core Technical Deliverables */}
-                    <div className="space-y-2.5 pt-1">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-800 block">
-                        Core Technical Deliverables:
-                      </span>
-                      <ul className="space-y-2">
-                        {item.responsibilities.map((resp, rIdx) => (
-                          <li key={rIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                            <span>{resp}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Environment Badges */}
-                    <div className="pt-2 flex items-center justify-between flex-wrap gap-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.environment.map((tech) => (
-                          <Badge
-                            key={tech}
-                            variant="secondary"
-                            className="font-mono text-xs bg-slate-100 text-slate-700 border border-slate-200"
-                          >
-                            {tech}
-                          </Badge>
-                        ))}
+                      {/* Responsibilities with Alternating Staggered Presentation */}
+                      <div className="space-y-3 pt-2">
+                        <div className="text-xs font-bold font-mono tracking-wider text-slate-500 uppercase">
+                          Core Technical Responsibilities &bull; {item.responsibilities.length} Deliverables:
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {item.responsibilities.map((resp, rIdx) => (
+                            <div
+                              key={rIdx}
+                              className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 hover:border-slate-200 transition-all text-xs text-slate-700 leading-relaxed"
+                            >
+                              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                              <span>{resp}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
 
-                      <button
-                        onClick={() => setActiveCompanyOffice(compKey)}
-                        className={cn(
-                          "text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors shadow-2xs",
-                          isSelected
-                            ? "bg-sky-600 text-white"
-                            : "text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200"
-                        )}
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>{isSelected ? "Active Workspace" : "Select Workspace"}</span>
-                      </button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </motion.div>
+                      {/* Achievements Bar */}
+                      {(item as any).achievements && (item as any).achievements.length > 0 && (
+                        <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 space-y-1.5">
+                          <div className="text-xs font-bold text-emerald-900 flex items-center gap-1.5 font-mono">
+                            <Sparkles className="h-4 w-4 text-emerald-600" />
+                            <span>Key Engineering Accomplishments:</span>
+                          </div>
+                          <ul className="text-xs text-emerald-800 space-y-1 list-disc list-inside">
+                            {((item as any).achievements as string[]).map((ach, aIdx) => (
+                              <li key={aIdx}>{ach}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              </SlideIn>
+            </div>
           );
         })}
       </div>

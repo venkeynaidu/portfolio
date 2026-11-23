@@ -27,6 +27,7 @@ import {
 import { portfolioData, ProjectItem } from "@/data/portfolio-data";
 import { usePortfolio, ProjectWorldKey } from "@/context/portfolio-context";
 import { getProjectWorld } from "@/lib/world-mapping";
+import { SlideIn } from "@/components/ui/slide-in";
 import {
   PoultryAnimatedBanner,
   DefenseAnimatedBanner,
@@ -248,32 +249,38 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="py-24 px-6 max-w-6xl mx-auto border-t border-slate-200/80 relative bg-transparent">
       <div className="flex flex-col items-center text-center mb-10">
-        <Badge variant="outline" className="mb-3 font-mono text-xs border-sky-300 text-sky-800 bg-sky-50 px-3.5 py-1">
-          Scene 05 // Industry-Specific Realistic Animated Showcases
-        </Badge>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-          Enterprise Systems &amp; Live Deliverables
-        </h2>
-        <p className="text-slate-600 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
-          Realistic animated visuals, live telemetry dashboards, and interactive systems representing each domain.
-        </p>
+        <SlideIn direction="left" distance={80}>
+          <Badge variant="outline" className="mb-3 font-mono text-xs border-sky-300 text-sky-800 bg-sky-50 px-3.5 py-1">
+            Scene 05 // Industry-Specific Realistic Animated Showcases
+          </Badge>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Enterprise Systems &amp; Live Deliverables
+          </h2>
+        </SlideIn>
+        <SlideIn direction="right" distance={80} delay={0.1}>
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
+            Realistic animated visuals, live telemetry dashboards, and interactive systems representing each domain.
+          </p>
+        </SlideIn>
 
         {/* Domain Filter Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-6 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 max-w-2xl">
-          {filterTabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveFilter(tab.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
-                activeFilter === tab.id
-                  ? "bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <SlideIn direction="left" distance={60} delay={0.15}>
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-6 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 max-w-2xl">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveFilter(tab.id)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
+                  activeFilter === tab.id
+                    ? "bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </SlideIn>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -282,15 +289,14 @@ export function ProjectsSection() {
             const Icon = getProjectIcon(project.category, project.title);
             const pWorld = getProjectWorld(project);
             const isWorldActive = activeProjectWorld === pWorld;
+            const cardDirection = idx % 2 === 0 ? "left" : "right";
 
             return (
-              <motion.div
+              <SlideIn
                 key={project.title}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                direction={cardDirection}
+                distance={85}
+                delay={0.08 * (idx % 2)}
                 className="h-full"
               >
                 <Card
@@ -375,7 +381,7 @@ export function ProjectsSection() {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </SlideIn>
             );
           })}
         </AnimatePresence>

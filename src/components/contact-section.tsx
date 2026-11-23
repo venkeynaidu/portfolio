@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { portfolioData } from "@/data/portfolio-data";
+import { SlideIn } from "@/components/ui/slide-in";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -63,23 +64,29 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="py-24 px-6 max-w-6xl mx-auto border-t border-slate-200/80 relative bg-transparent">
+      {/* Header from LEFT, Subtitle from RIGHT */}
       <div className="flex flex-col items-center text-center mb-16">
-        <Badge variant="outline" className="mb-3 font-mono text-xs border-sky-300 text-sky-800 bg-sky-50 px-3.5 py-1">
-          Scene 07 · Executive Connect &amp; Collaborate
-        </Badge>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-          Connect &amp; Collaborate
-        </h2>
-        <p className="text-slate-600 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
-          Interested in full-stack architecture, high-throughput microservices, or consulting? Reach out directly via LinkedIn, Naukri, or direct transmission.
-        </p>
+        <SlideIn direction="left" distance={80}>
+          <Badge variant="outline" className="mb-3 font-mono text-xs border-sky-300 text-sky-800 bg-sky-50 px-3.5 py-1">
+            Scene 07 · Executive Connect &amp; Collaborate
+          </Badge>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Connect &amp; Collaborate
+          </h2>
+        </SlideIn>
+        <SlideIn direction="right" distance={80} delay={0.1}>
+          <p className="text-slate-600 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
+            Interested in full-stack architecture, high-throughput microservices, or consulting? Reach out directly via LinkedIn, Naukri, or direct transmission.
+          </p>
+        </SlideIn>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Contact Details & Profile Channels (5 cols) */}
+        {/* Contact Details & Profile Channels (5 cols - Enters from Left) */}
         <div className="lg:col-span-5 space-y-5">
-          {/* Official Profiles GUI Card */}
-          <Card className="vibrant-card-cyan p-6 sm:p-7 space-y-4 shadow-md">
+          <SlideIn direction="left" distance={80}>
+            {/* Official Profiles GUI Card */}
+            <Card className="vibrant-card-cyan p-6 sm:p-7 space-y-4 shadow-md">
             <div className="flex items-center justify-between pb-3 border-b border-sky-100">
               <h3 className="text-base font-bold tracking-tight text-slate-900 flex items-center gap-2">
                 <Briefcase className="h-4 w-4 text-sky-600" />
@@ -244,10 +251,12 @@ export function ContactSection() {
               Download Resume (PDF)
             </a>
           </Card>
+          </SlideIn>
         </div>
 
-        {/* Interactive Contact Form (7 cols) */}
+        {/* Interactive Contact Form (7 cols - Enters from Right) */}
         <div className="lg:col-span-7">
+          <SlideIn direction="right" distance={80} delay={0.15}>
           <Card className="bg-white border border-slate-200 p-6 sm:p-8 shadow-xl">
             <h3 className="text-lg font-bold tracking-tight text-slate-900 mb-1">
               Send a Direct Message
@@ -371,6 +380,7 @@ export function ContactSection() {
               </form>
             )}
           </Card>
+          </SlideIn>
         </div>
       </div>
     </section>

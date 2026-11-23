@@ -3,45 +3,47 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { GraduationCap, Trophy, Calendar } from "lucide-react";
+import { GraduationCap, Trophy, Calendar, Sparkles, CheckCircle2 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio-data";
+import { SlideIn } from "@/components/ui/slide-in";
 
 export function EducationAchievements() {
   return (
     <section id="achievements" className="py-24 px-6 max-w-6xl mx-auto border-t border-slate-200/80 relative bg-transparent">
+      {/* Header from LEFT, Subtitle from RIGHT */}
       <div className="flex flex-col items-center text-center mb-16">
-        <Badge variant="outline" className="mb-3 font-mono text-xs border-indigo-300 text-indigo-800 bg-indigo-50 px-3.5 py-1">
-          Scene 06 // Recognition &amp; Credentials
-        </Badge>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-          Education &amp; Key Milestones
-        </h2>
-        <p className="text-slate-600 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
-          Academic foundation in engineering and milestones achieved across high-stakes software environments.
-        </p>
+        <SlideIn direction="left" distance={80}>
+          <Badge variant="outline" className="mb-3 font-mono text-xs border-indigo-300 text-indigo-800 bg-indigo-50 px-3.5 py-1">
+            Scene 06 // Recognition &amp; Credentials
+          </Badge>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Education &amp; Key Milestones
+          </h2>
+        </SlideIn>
+        <SlideIn direction="right" distance={80} delay={0.1}>
+          <p className="text-slate-600 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
+            Academic foundation in engineering and milestones achieved across high-stakes software environments.
+          </p>
+        </SlideIn>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Education Column */}
+        {/* Education Column (Enters from LEFT) */}
         <div className="space-y-6">
-          <div className="flex items-center gap-2.5 mb-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-700 border border-sky-300">
-              <GraduationCap className="h-5 w-5" />
+          <SlideIn direction="left" distance={80}>
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-700 border border-sky-300">
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-slate-900">
+                Academic Qualifications
+              </h3>
             </div>
-            <h3 className="text-xl font-bold tracking-tight text-slate-900">
-              Academic Qualifications
-            </h3>
-          </div>
+          </SlideIn>
 
           <div className="space-y-4">
             {portfolioData.education.map((edu, idx) => (
-              <motion.div
-                key={edu.degree}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.4 }}
-              >
+              <SlideIn key={edu.degree} direction="left" distance={70} delay={idx * 0.1}>
                 <Card className="vibrant-card-cyan transition-all duration-300 shadow-sm hover:shadow-md">
                   <CardContent className="p-6 space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -65,48 +67,49 @@ export function EducationAchievements() {
                     )}
                   </CardContent>
                 </Card>
-              </motion.div>
+              </SlideIn>
             ))}
           </div>
         </div>
 
-        {/* Career Achievements Column */}
+        {/* Career Achievements Column (Enters from RIGHT) */}
         <div className="space-y-6">
-          <div className="flex items-center gap-2.5 mb-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-purple-700 border border-purple-300">
-              <Trophy className="h-5 w-5" />
+          <SlideIn direction="right" distance={80}>
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-purple-700 border border-purple-300">
+                <Trophy className="h-5 w-5" />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-slate-900">
+                Professional Accomplishments
+              </h3>
             </div>
-            <h3 className="text-xl font-bold tracking-tight text-slate-900">
-              Career Milestones
-            </h3>
-          </div>
+          </SlideIn>
 
           <div className="space-y-4">
-            {portfolioData.achievements.map((ach, idx) => (
-              <motion.div
-                key={ach.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.4 }}
-              >
+            {portfolioData.achievements.map((item, idx) => (
+              <SlideIn key={item.title} direction="right" distance={70} delay={idx * 0.1}>
                 <Card className="vibrant-card-purple transition-all duration-300 shadow-sm hover:shadow-md">
-                  <CardContent className="p-5 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="font-bold text-sm text-slate-900">
-                        {ach.title}
+                  <CardContent className="p-6 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                        <Sparkles className="h-4 w-4 text-purple-600 shrink-0" />
+                        {item.title}
                       </h4>
-                      <Badge className="bg-purple-100 text-purple-800 border-purple-300 text-[10px] font-mono shrink-0 font-semibold">
-                        {ach.metric}
-                      </Badge>
                     </div>
 
                     <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                      {ach.description}
+                      {item.description}
                     </p>
+
+                    {item.metric && (
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100/80 border border-purple-300 text-xs font-mono font-bold text-purple-900 mt-1">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-purple-600" />
+                        <span>Impact: {item.metric}</span>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
-              </motion.div>
+              </SlideIn>
             ))}
           </div>
         </div>
