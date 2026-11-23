@@ -14,9 +14,9 @@ interface PersistentCanvasProps {
 
 function WebGLFallback() {
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#070b16]">
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-sky-200/30 via-indigo-200/20 to-violet-200/30 blur-[120px] rounded-full" />
-      <div className="absolute inset-0 bg-futuristic-grid opacity-60" />
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-slate-50">
+      <div className="absolute top-1/4 right-1/4 w-[600px] h-[500px] bg-gradient-to-tr from-sky-200/40 via-amber-100/30 to-indigo-100/30 blur-[100px] rounded-full" />
+      <div className="absolute inset-0 bg-light-grid opacity-40" />
     </div>
   );
 }
@@ -60,8 +60,9 @@ export function PersistentCanvas({
     <div className="fixed inset-0 w-full h-full pointer-events-none z-0">
       <Suspense fallback={<WebGLFallback />}>
         <Canvas
-          camera={{ position: [0, 0, 4.6], fov: 45, near: 0.1, far: 50 }}
-          dpr={1}
+          shadows="soft"
+          camera={{ position: [0, 0, 4.6], fov: 44, near: 0.1, far: 50 }}
+          dpr={[1, 1.5]}
           gl={{
             antialias: true,
             alpha: true,

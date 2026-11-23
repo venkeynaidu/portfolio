@@ -14,6 +14,8 @@ import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 import { CustomCursor } from "@/components/ui/custom-cursor";
 import { SceneNav } from "@/components/ui/scene-nav";
+import { PersistentCanvas } from "@/components/3d/persistent-canvas";
+import { CinematicOverlay } from "@/components/ui/cinematic-overlay";
 import { PortfolioProvider, usePortfolio } from "@/context/portfolio-context";
 
 if (typeof window !== "undefined") {
@@ -43,15 +45,16 @@ function PortfolioHome() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    // Scene mapping: 0: Hero, 1: About, 2: Skills/Workstation, 3: Timeline, 4: Projects/Achievements, 5: Contact
+    // 7 Scene Documentary Mapping:
+    // 0: Hero, 1: About, 2: Skills/Workstation, 3: Experience, 4: Projects/World, 5: Achievements, 6: Contact
     const sectionSceneMap: Record<string, number> = {
       hero: 0,
       about: 1,
       skills: 2,
       experience: 3,
       projects: 4,
-      achievements: 4,
-      contact: 5,
+      achievements: 5,
+      contact: 6,
     };
 
     const sectionIds = [
@@ -88,31 +91,29 @@ function PortfolioHome() {
   }, [setActiveScene, setScrollProgress]);
 
   return (
-    <div className="relative min-h-screen bg-white text-slate-900 selection:bg-sky-500 selection:text-white">
-      {/* Background: Executive High-Rise Glass Boardroom Environment (User Uploaded) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Next.js optimized background image */}
-        <img
-          src="/executive-office-bg.jpg"
-          alt="Executive Office Environment"
-          className="w-full h-full object-cover object-center opacity-25"
-        />
-        {/* Crisp daylight veil ensuring 100% text contrast and high visibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/80 to-white/90 backdrop-blur-[1px]" />
-        <div className="absolute inset-0 bg-light-grid opacity-50" />
-      </div>
+    <div className="relative min-h-screen bg-slate-50 text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
+      {/* ── Persistent 3D Cinematic Developer Experience Stage (60 FPS Locked) ── */}
+      <PersistentCanvas
+        sceneIndex={activeScene}
+        scrollProgress={scrollProgress}
+        activeProjectWorld={activeProjectWorld}
+        activeCompanyOffice={activeCompanyOffice}
+      />
 
-      {/* Custom Mouse Cursor */}
+      {/* ── Documentary Cinematic Film Bars & Lower-Third Chapter Cards ── */}
+      <CinematicOverlay />
+
+      {/* ── Precision Custom Mouse Cursor ── */}
       <CustomCursor />
 
-      {/* Floating Modern Navigation */}
+      {/* ── Minimalist Luxury Floating Navigation ── */}
       <Navbar />
 
-      {/* Side Scene Navigation & Progress Track */}
+      {/* ── Side Scene Navigation & Progress Track ── */}
       <SceneNav activeScene={activeScene} scrollProgress={scrollProgress} />
 
-      {/* Content Sections */}
-      <main className="relative z-10">
+      {/* ── Interactive Content Storyboard Sections ── */}
+      <main className="relative z-10 pointer-events-auto">
         <HeroSection />
         <AboutSection />
         <SkillsInteractive />
@@ -122,6 +123,7 @@ function PortfolioHome() {
         <ContactSection />
       </main>
 
+      {/* ── Executive Footer ── */}
       <Footer />
     </div>
   );

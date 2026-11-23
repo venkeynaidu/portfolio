@@ -23,8 +23,9 @@ export function Navbar() {
     { label: "Intro", href: "#hero" },
     { label: "About", href: "#about" },
     { label: "Workstation", href: "#skills" },
-    { label: "Timeline", href: "#experience" },
-    { label: "Systems", href: "#projects" },
+    { label: "Journey", href: "#experience" },
+    { label: "3D Systems", href: "#projects" },
+    { label: "Milestones", href: "#achievements" },
     { label: "Connect", href: "#contact" },
   ];
 

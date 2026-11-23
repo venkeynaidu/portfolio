@@ -65,7 +65,7 @@ export function ContactSection() {
     <section id="contact" className="py-24 px-6 max-w-6xl mx-auto border-t border-slate-200/80 relative bg-transparent">
       <div className="flex flex-col items-center text-center mb-16">
         <Badge variant="outline" className="mb-3 font-mono text-xs border-sky-300 text-sky-800 bg-sky-50 px-3.5 py-1">
-          Scene 06 · Connect &amp; Collaborate
+          Scene 07 · Executive Connect &amp; Collaborate
         </Badge>
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
           Connect &amp; Collaborate

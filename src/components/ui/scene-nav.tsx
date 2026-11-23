@@ -12,9 +12,10 @@ const scenes = [
   { id: "hero", label: "01 // INTRODUCTION" },
   { id: "about", label: "02 // ABOUT ME" },
   { id: "skills", label: "03 // WORKSTATION" },
-  { id: "experience", label: "04 // TIMELINE" },
-  { id: "projects", label: "05 // EXHIBITION" },
-  { id: "contact", label: "06 // CONNECT" },
+  { id: "experience", label: "04 // JOURNEY" },
+  { id: "projects", label: "05 // 3D EXHIBITION" },
+  { id: "achievements", label: "06 // MILESTONES" },
+  { id: "contact", label: "07 // CONNECT" },
 ];
 
 export function SceneNav({ activeScene, scrollProgress }: SceneNavProps) {
@@ -23,7 +24,7 @@ export function SceneNav({ activeScene, scrollProgress }: SceneNavProps) {
       {/* Scroll Meter Track */}
       <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-slate-200 rounded-full overflow-hidden">
         <motion.div
-          className="w-full bg-gradient-to-b from-sky-500 via-indigo-600 to-purple-600 rounded-full"
+          className="w-full bg-gradient-to-b from-sky-600 via-indigo-600 to-purple-600 rounded-full"
           style={{ height: `${Math.round(scrollProgress * 100)}%` }}
         />
       </div>
@@ -39,7 +40,7 @@ export function SceneNav({ activeScene, scrollProgress }: SceneNavProps) {
             <span
               className={`text-[11px] font-mono tracking-wider transition-all duration-300 ${
                 isActive
-                  ? "text-sky-600 font-bold translate-x-0 opacity-100"
+                  ? "text-sky-700 font-bold translate-x-0 opacity-100"
                   : "text-slate-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 translate-x-2"
               }`}
             >

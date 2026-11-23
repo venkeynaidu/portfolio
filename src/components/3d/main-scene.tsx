@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { CinematicEnvironment } from "./cinematic-environment";
 import { CameraController } from "./camera-controller";
+import { CinematicHumanPresenter } from "./cinematic-human-presenter";
 import { HolographicWorkstation } from "./holographic-workstation";
 import { PoultryWorld } from "./worlds/poultry-world";
 import { BeverageWorld } from "./worlds/beverage-world";
@@ -29,33 +30,46 @@ export function MainScene({
 }: MainSceneProps) {
   return (
     <>
+      {/* ── Sunlit Luxury Corporate Architectural Stage ── */}
       <Suspense fallback={null}>
         <CinematicEnvironment sceneIndex={sceneIndex} />
       </Suspense>
 
+      {/* ── Smooth Cinematic Camera Controller ── */}
       <CameraController sceneIndex={sceneIndex} scrollProgress={scrollProgress} />
 
+      {/* ── Central Realistic Human Developer Presenter (Garaga Venkatesh) ── */}
       <Suspense fallback={null}>
-        {/* Scene 3: Holographic Engineering Workstation (only when active) */}
-        {sceneIndex === 2 && <HolographicWorkstation visible={true} />}
+        <CinematicHumanPresenter
+          sceneIndex={sceneIndex}
+          scrollProgress={scrollProgress}
+          activeProjectWorld={activeProjectWorld}
+          activeCompanyOffice={activeCompanyOffice}
+        />
+      </Suspense>
 
-        {/* Scene 4: Company-Specific Office Environments (only active office) */}
+      {/* ── Contextual Interactive 3D Environments ── */}
+      <Suspense fallback={null}>
+        {/* Scene 3: Realistic Developer Workstation */}
+        <HolographicWorkstation visible={sceneIndex === 2} />
+
+        {/* Scene 4: Company-Specific Office Environments */}
         {sceneIndex === 3 && (
           <>
-            {activeCompanyOffice === "microgenesis" && <MicrogenesisOffice visible={true} />}
-            {activeCompanyOffice === "tulasi" && <TulasiOffice visible={true} />}
-            {activeCompanyOffice === "arowana" && <ArowanaOffice visible={true} />}
+            <MicrogenesisOffice visible={activeCompanyOffice === "microgenesis"} />
+            <TulasiOffice visible={activeCompanyOffice === "tulasi"} />
+            <ArowanaOffice visible={activeCompanyOffice === "arowana"} />
           </>
         )}
 
-        {/* Scene 5: Industry-Specific 3D Project Worlds (only active world) */}
+        {/* Scene 5: Industry-Specific 3D Project Worlds */}
         {sceneIndex === 4 && (
           <>
-            {activeProjectWorld === "poultry" && <PoultryWorld visible={true} />}
-            {activeProjectWorld === "beverage" && <BeverageWorld visible={true} />}
-            {activeProjectWorld === "defence" && <DefenceWorld visible={true} />}
-            {activeProjectWorld === "ecommerce" && <EcommerceWorld visible={true} />}
-            {activeProjectWorld === "hardware" && <HardwareWorld visible={true} />}
+            <PoultryWorld visible={activeProjectWorld === "poultry"} />
+            <BeverageWorld visible={activeProjectWorld === "beverage"} />
+            <DefenceWorld visible={activeProjectWorld === "defence"} />
+            <EcommerceWorld visible={activeProjectWorld === "ecommerce"} />
+            <HardwareWorld visible={activeProjectWorld === "hardware"} />
           </>
         )}
       </Suspense>

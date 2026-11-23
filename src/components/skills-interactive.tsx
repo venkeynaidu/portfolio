@@ -105,10 +105,10 @@ export function SkillsInteractive() {
             const key = category.title.toLowerCase().includes("backend")
               ? "backend"
               : category.title.toLowerCase().includes("frontend")
-              ? "frontend"
-              : category.title.toLowerCase().includes("cloud")
-              ? "cloud"
-              : "databases";
+                ? "frontend"
+                : category.title.toLowerCase().includes("cloud")
+                  ? "cloud"
+                  : "databases";
 
             const theme = categoryColorMap[key];
 
