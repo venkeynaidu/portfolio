@@ -62,6 +62,7 @@ export const darkroomConfig = {
     tagline: "Where scalable systems develop out of the dark.",
     subTagline: "6+ years crafting Python (Django, FastAPI), Laravel, React.js, MySQL & Kafka architectures.",
     portraitImage: "/darkroom/portrait.jpg",
+    turntableVideo: "/darkroom/turntable-360.mp4",
     resumePdf: "/Venkatesh_Garaga_Resume.pdf",
   },
 

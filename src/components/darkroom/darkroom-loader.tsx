@@ -9,6 +9,7 @@ interface DarkroomLoaderProps {
 }
 
 const PRELOAD_ASSETS = [
+  darkroomConfig.brand.portraitImage,
   darkroomConfig.scenes.light.image,
   darkroomConfig.scenes.developing.image,
   darkroomConfig.scenes.projects.image,
@@ -26,6 +27,7 @@ export function DarkroomLoader({ onComplete }: DarkroomLoaderProps) {
   useEffect(() => {
     let mounted = true;
     const uniqueAssets = Array.from(new Set(PRELOAD_ASSETS));
+    const totalCount = uniqueAssets.length + (darkroomConfig.brand.turntableVideo ? 1 : 0);
     let loaded = 0;
 
     const finishLoading = () => {
@@ -40,11 +42,18 @@ export function DarkroomLoader({ onComplete }: DarkroomLoaderProps) {
       }, 280);
     };
 
+    const markOneLoaded = () => {
+      loaded += 1;
+      if (loaded >= totalCount) {
+        finishLoading();
+      }
+    };
+
     // Smooth visual progress tick + real asset preloading
     const stepTimer = setInterval(() => {
       if (!mounted) return;
       setPercent((prev) => {
-        const target = Math.round((loaded / uniqueAssets.length) * 100);
+        const target = Math.round((loaded / totalCount) * 100);
         if (prev < Math.max(target, 92)) {
           return Math.min(prev + 4, 96);
         }
@@ -54,20 +63,19 @@ export function DarkroomLoader({ onComplete }: DarkroomLoaderProps) {
 
     uniqueAssets.forEach((src) => {
       const img = new window.Image();
-      img.onload = () => {
-        loaded += 1;
-        if (loaded >= uniqueAssets.length) {
-          finishLoading();
-        }
-      };
-      img.onerror = () => {
-        loaded += 1;
-        if (loaded >= uniqueAssets.length) {
-          finishLoading();
-        }
-      };
+      img.onload = markOneLoaded;
+      img.onerror = markOneLoaded;
       img.src = src;
     });
+
+    if (darkroomConfig.brand.turntableVideo) {
+      const vid = document.createElement("video");
+      vid.preload = "auto";
+      vid.muted = true;
+      vid.src = darkroomConfig.brand.turntableVideo;
+      vid.onloadeddata = markOneLoaded;
+      vid.onerror = markOneLoaded;
+    }
 
     // Guarantee loader never gets stuck even on slow mobile networks
     const failsafe = setTimeout(finishLoading, 2400);
