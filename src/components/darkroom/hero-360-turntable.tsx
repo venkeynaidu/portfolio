@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
-import { ArrowDown, ArrowRight, Rotate3d, Play, Pause } from "lucide-react";
-import { darkroomConfig } from "@/config/darkroom-config";
+import { ArrowDown, ArrowRight, Play, Pause } from "lucide-react";
 import { darkroomAudio } from "@/lib/darkroom-audio";
-import { cn } from "@/lib/utils";
 
 interface Hero360TurntableProps {
   onViewWork: () => void;
   onContact: () => void;
 }
+
+const TOTAL_FRAMES = 72;
 
 const HEADLINES = [
   {
@@ -35,12 +35,14 @@ const HEADLINES = [
 
 export function Hero360Turntable({ onViewWork, onContact }: Hero360TurntableProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const framesRef = useRef<(HTMLImageElement | null)[]>(
+    Array.from({ length: TOTAL_FRAMES }, () => null)
+  );
+  const lastDrawnFrameRef = useRef<number>(-1);
 
-  const [angleDeg, setAngleDeg] = useState(0);
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [autoSpin, setAutoSpin] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
 
   const targetProgressRef = useRef(0);
   const smoothProgressRef = useRef(0);
@@ -50,54 +52,109 @@ export function Hero360Turntable({ onViewWork, onContact }: Hero360TurntableProp
     offset: ["start start", "end end"],
   });
 
-  // Track exact scroll progress for smooth video frame scrubbing & kinetic typography
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     targetProgressRef.current = latest;
-    const deg = Math.round(latest * 360);
-    setAngleDeg(deg);
     if (latest < 0.34) setPhaseIdx(0);
     else if (latest < 0.68) setPhaseIdx(1);
     else setPhaseIdx(2);
   });
 
-  // High-precision rAF frame-by-frame scrubber (prevents scroll jumpiness)
+  // Preload all 72 ultra-fast WebP frames directly into GPU-ready memory
+  useEffect(() => {
+    let mounted = true;
+
+    const drawFrame = (index: number) => {
+      const canvas = canvasRef.current;
+      const img = framesRef.current[index];
+      if (!canvas || !img || !img.complete || img.naturalWidth === 0) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      lastDrawnFrameRef.current = index;
+    };
+
+    for (let i = 0; i < TOTAL_FRAMES; i++) {
+      const img = new window.Image();
+      const padded = String(i).padStart(3, "0");
+      img.decoding = "async";
+      img.onload = () => {
+        if (!mounted) return;
+        framesRef.current[i] = img;
+        // Draw frame 0 immediately on arrival
+        if (i === 0 && lastDrawnFrameRef.current === -1) {
+          drawFrame(0);
+        }
+      };
+      img.src = `/darkroom/turntable-frames/frame_${padded}.webp`;
+    }
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  // 60fps requestAnimationFrame loop (zero video seek lag or hang!)
   useEffect(() => {
     let rafId = 0;
 
-    const syncFrame = () => {
-      const video = videoRef.current;
-      if (video && video.readyState >= 2 && video.duration > 0) {
-        if (!autoSpin) {
-          // Smooth exponential interpolation between current scrub and target scroll progress
-          smoothProgressRef.current +=
-            (targetProgressRef.current - smoothProgressRef.current) * 0.18;
+    const tick = () => {
+      if (autoSpin) {
+        smoothProgressRef.current = (smoothProgressRef.current + 0.0038) % 1;
+      } else {
+        smoothProgressRef.current +=
+          (targetProgressRef.current - smoothProgressRef.current) * 0.22;
+      }
 
-          const clamped = Math.min(Math.max(smoothProgressRef.current, 0), 0.995);
-          const nextTime = clamped * video.duration;
+      const clamped = Math.min(Math.max(smoothProgressRef.current, 0), 0.9999);
+      const targetIdx = Math.min(
+        TOTAL_FRAMES - 1,
+        Math.max(0, Math.round(clamped * (TOTAL_FRAMES - 1)))
+      );
 
-          if (Math.abs(video.currentTime - nextTime) > 0.016) {
-            video.currentTime = nextTime;
+      if (targetIdx !== lastDrawnFrameRef.current) {
+        const canvas = canvasRef.current;
+        // Find nearest loaded frame so even partial preload stays smooth
+        let drawIdx = targetIdx;
+        if (!framesRef.current[drawIdx]) {
+          for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+            if (framesRef.current[targetIdx - offset]) {
+              drawIdx = targetIdx - offset;
+              break;
+            }
+            if (framesRef.current[targetIdx + offset]) {
+              drawIdx = targetIdx + offset;
+              break;
+            }
+          }
+        }
+        const img = framesRef.current[drawIdx];
+        if (canvas && img && img.complete && img.naturalWidth > 0) {
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
+              canvas.width = img.naturalWidth;
+              canvas.height = img.naturalHeight;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            lastDrawnFrameRef.current = targetIdx;
           }
         }
       }
-      rafId = requestAnimationFrame(syncFrame);
+
+      rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(syncFrame);
+    rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [autoSpin]);
-
-  // Toggle between scroll-driven scrub & continuous smooth loop preview
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (autoSpin) {
-      video.playbackRate = 0.85;
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
   }, [autoSpin]);
 
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
@@ -108,7 +165,7 @@ export function Hero360Turntable({ onViewWork, onContact }: Hero360TurntableProp
     <section
       id="home"
       ref={sectionRef}
-      className="relative h-[240vh] w-full bg-[#050505]"
+      className="relative h-[220vh] w-full bg-[#050505]"
     >
       {/* Sticky Full-Viewport 360° Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-20 pb-8 px-5 sm:px-10">
@@ -123,48 +180,32 @@ export function Hero360Turntable({ onViewWork, onContact }: Hero360TurntableProp
           className="pointer-events-none absolute top-[15%] left-1/2 -translate-x-1/2 h-[540px] w-[540px] rounded-full bg-red-600/18 blur-[120px] z-0"
         />
 
-        {/* Centered Full-Studio Seamless 360° Turntable Video (Zero Rectangular Borders or Watermark!) */}
+        {/* Seamless 60fps 360° Turntable Canvas (Zero Seek Freeze, Zero Borders) */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          <div className="relative w-full max-w-[1160px] h-[78vh] sm:h-[88vh] flex items-center justify-center">
-            <video
-              ref={videoRef}
-              src={darkroomConfig.brand.turntableVideo}
-              muted
-              loop
-              playsInline
-              preload="auto"
-              onLoadedData={() => setVideoReady(true)}
+          <div className="relative w-full max-w-[980px] h-[76vh] sm:h-[86vh] flex items-center justify-center">
+            <canvas
+              ref={canvasRef}
               style={{
                 maskImage:
-                  "radial-gradient(ellipse 56% 78% at 50% 48%, black 38%, rgba(0,0,0,0.65) 56%, transparent 78%)",
+                  "radial-gradient(ellipse 68% 82% at 50% 48%, black 44%, rgba(0,0,0,0.68) 64%, transparent 86%)",
                 WebkitMaskImage:
-                  "radial-gradient(ellipse 56% 78% at 50% 48%, black 38%, rgba(0,0,0,0.65) 56%, transparent 78%)",
+                  "radial-gradient(ellipse 68% 82% at 50% 48%, black 44%, rgba(0,0,0,0.68) 64%, transparent 86%)",
               }}
-              className={cn(
-                "w-full h-full object-cover object-[50%_18%] scale-[1.06] mix-blend-lighten transition-opacity duration-500",
-                videoReady ? "opacity-100" : "opacity-0"
-              )}
+              className="w-full h-full object-contain mix-blend-lighten"
             />
-            {/* Soft Studio Top & Bottom Fade Into #050505 */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/70" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/85 via-transparent to-[#050505]/85 hidden lg:block" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/65" />
           </div>
         </div>
 
-        {/* Top Bar Status & Interactive 360° Auto-Orbit Switch */}
-        <div className="relative z-20 max-w-7xl w-full mx-auto flex items-center justify-between gap-2 pt-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-white/10 backdrop-blur-md font-mono text-[10px] sm:text-[11px] text-neutral-300">
-            <Rotate3d className="h-3.5 w-3.5 text-red-400" />
-            <span>360° STUDIO ORBIT · {autoSpin ? "AUTO-LOOP" : `${angleDeg}°`}</span>
-          </div>
-
+        {/* Top Bar Control (Auto-Rotate Toggle Only) */}
+        <div className="relative z-20 max-w-7xl w-full mx-auto flex items-center justify-end pt-2">
           <button
             type="button"
             onClick={() => {
               darkroomAudio.playSwitchClick();
               setAutoSpin((v) => !v);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/75 hover:bg-red-900/80 border border-red-700/50 backdrop-blur-md font-mono text-[10px] sm:text-[11px] text-red-100 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-950/75 hover:bg-red-900/80 border border-red-700/50 backdrop-blur-md font-mono text-[11px] text-red-100 transition-colors cursor-pointer"
           >
             {autoSpin ? (
               <>
@@ -180,9 +221,8 @@ export function Hero360Turntable({ onViewWork, onContact }: Hero360TurntableProp
           </button>
         </div>
 
-        {/* Main Hero Composition: Left Kinetic Headlines · Center Open for 360° Person · Right CTAs */}
+        {/* Hero Typography: Left Kinetic Headlines · Center Open for 360° Person · Right CTAs */}
         <div className="relative z-20 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-end lg:items-center gap-6 my-auto">
-          {/* Left Column: Kinetic Swapping Headlines (test.mp4 layout) */}
           <div className="lg:col-span-5 space-y-2 text-center lg:text-left pt-44 sm:pt-56 lg:pt-0">
             <motion.div
               key={`eye-${phaseIdx}`}
@@ -208,14 +248,9 @@ export function Hero360Turntable({ onViewWork, onContact }: Hero360TurntableProp
             </motion.h1>
           </div>
 
-          {/* Center 3-column spacer keeping 360° rotating portrait completely unobstructed */}
           <div className="hidden lg:block lg:col-span-3" />
 
-          {/* Right Column: Spec Copy + View My Work / Contact Me */}
           <div className="lg:col-span-4 space-y-4 text-center lg:text-right">
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
-              {"// DEVELOPING SCALABLE ARCHITECTURES"}
-            </div>
             <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed max-w-sm mx-auto lg:ml-auto lg:mr-0 drop-shadow">
               {activeHeadline.sub}
             </p>
@@ -239,11 +274,11 @@ export function Hero360Turntable({ onViewWork, onContact }: Hero360TurntableProp
           </div>
         </div>
 
-        {/* Bottom Scrub Bar */}
+        {/* Bottom Scroll Indicator */}
         <div className="relative z-20 max-w-7xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
           <div className="flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-neutral-400">
             <ArrowDown className="h-3.5 w-3.5 text-red-500 animate-bounce" />
-            <span>Scroll to scrub 360° timeline</span>
+            <span>Scroll to rotate 360°</span>
           </div>
 
           <div className="w-48 sm:w-64 h-1 rounded-full bg-white/10 overflow-hidden">

@@ -87,7 +87,7 @@ export function Scene06Contact() {
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-red-400 font-bold mb-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{"// LIVE TRANSMISSION NODE"}</span>
+                <span>Direct Contact</span>
               </div>
               <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-[1.04]">
                 Let&apos;s Build Something Exceptional.
@@ -281,7 +281,7 @@ export function Scene06Contact() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs font-mono">
             <div className="md:col-span-6 space-y-1 text-neutral-400">
               <div className="text-white font-bold uppercase tracking-widest mb-2">
-                {"// SYSTEM ARCHITECTURES"}
+                System Architectures
               </div>
               <div>Full-Stack Web Engineering</div>
               <div>Python · Django · FastAPI · React.js · Apache Kafka</div>
@@ -290,7 +290,7 @@ export function Scene06Contact() {
 
             <div className="md:col-span-3 space-y-1.5 text-neutral-400">
               <div className="text-white font-bold uppercase tracking-widest mb-2">
-                {"// NAVIGATION"}
+                Navigation
               </div>
               <div className="grid grid-cols-2 gap-1.5">
                 {["home", "about", "skills", "expertise", "projects", "certifications"].map((sec) => (
@@ -308,7 +308,7 @@ export function Scene06Contact() {
 
             <div className="md:col-span-3 space-y-1.5 text-neutral-400 md:text-right">
               <div className="text-white font-bold uppercase tracking-widest mb-2">
-                {"// STATUS"}
+                Availability
               </div>
               <div className="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />

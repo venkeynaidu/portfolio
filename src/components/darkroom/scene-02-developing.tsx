@@ -56,7 +56,7 @@ export function Scene02Developing({ onOpenProject }: Scene02DevelopingProps) {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/75 border border-red-800/60 font-mono text-[11px] uppercase tracking-[0.2em] text-red-300">
             <Layers className="h-3.5 w-3.5 text-red-500" />
-            <span>Scene 02 // Chemical Developer Tray</span>
+            <span>Featured Engineering Architecture</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.06] text-[#faf6ef] drop-shadow-[0_8px_24px_rgba(0,0,0,0.9)]">

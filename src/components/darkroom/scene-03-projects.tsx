@@ -61,7 +61,7 @@ export function Scene03Projects({ onOpenProject }: Scene03ProjectsProps) {
           className="text-center max-w-2xl mx-auto pt-4"
         >
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-red-400">
-            Scene 03 // 3D Clipped On The Line
+            Featured Engineering Prints
           </span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#faf6ef] mt-1.5">
             {darkroomConfig.scenes.projects.heading}

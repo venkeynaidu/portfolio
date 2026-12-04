@@ -10,6 +10,7 @@ interface DarkroomLoaderProps {
 
 const PRELOAD_ASSETS = [
   darkroomConfig.brand.portraitImage,
+  "/darkroom/turntable-frames/frame_000.webp",
   darkroomConfig.scenes.light.image,
   darkroomConfig.scenes.developing.image,
   darkroomConfig.scenes.projects.image,
@@ -27,7 +28,7 @@ export function DarkroomLoader({ onComplete }: DarkroomLoaderProps) {
   useEffect(() => {
     let mounted = true;
     const uniqueAssets = Array.from(new Set(PRELOAD_ASSETS));
-    const totalCount = uniqueAssets.length + (darkroomConfig.brand.turntableVideo ? 1 : 0);
+    const totalCount = uniqueAssets.length;
     let loaded = 0;
 
     const finishLoading = () => {
@@ -38,8 +39,8 @@ export function DarkroomLoader({ onComplete }: DarkroomLoaderProps) {
         setVisible(false);
         setTimeout(() => {
           if (mounted) onComplete();
-        }, 450);
-      }, 280);
+        }, 380);
+      }, 220);
     };
 
     const markOneLoaded = () => {
@@ -49,17 +50,16 @@ export function DarkroomLoader({ onComplete }: DarkroomLoaderProps) {
       }
     };
 
-    // Smooth visual progress tick + real asset preloading
     const stepTimer = setInterval(() => {
       if (!mounted) return;
       setPercent((prev) => {
         const target = Math.round((loaded / totalCount) * 100);
         if (prev < Math.max(target, 92)) {
-          return Math.min(prev + 4, 96);
+          return Math.min(prev + 5, 96);
         }
         return prev;
       });
-    }, 55);
+    }, 50);
 
     uniqueAssets.forEach((src) => {
       const img = new window.Image();
@@ -67,15 +67,6 @@ export function DarkroomLoader({ onComplete }: DarkroomLoaderProps) {
       img.onerror = markOneLoaded;
       img.src = src;
     });
-
-    if (darkroomConfig.brand.turntableVideo) {
-      const vid = document.createElement("video");
-      vid.preload = "auto";
-      vid.muted = true;
-      vid.src = darkroomConfig.brand.turntableVideo;
-      vid.onloadeddata = markOneLoaded;
-      vid.onerror = markOneLoaded;
-    }
 
     // Guarantee loader never gets stuck even on slow mobile networks
     const failsafe = setTimeout(finishLoading, 2400);

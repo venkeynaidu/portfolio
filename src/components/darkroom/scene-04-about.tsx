@@ -173,7 +173,7 @@ export function Scene04About({
                       <div className="flex items-start justify-between border-b border-[#dfd4c1] pb-3">
                         <div>
                           <div className="font-mono text-[10px] font-bold text-red-700 uppercase tracking-widest">
-                            Archival ID // Quick Resume
+                            Quick Resume Profile
                           </div>
                           <h3 className="text-lg font-black text-[#170c0d]">
                             {darkroomConfig.brand.fullName}
@@ -276,7 +276,7 @@ export function Scene04About({
               <div className="rounded-2xl bg-[#11080a]/92 border border-red-800/45 backdrop-blur-lg p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.9)] space-y-5">
                 <div className="border-b border-white/10 pb-4">
                   <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-red-400 font-bold">
-                    Scene 04 // About Me &amp; Career Dossier
+                    About Me
                   </div>
                   <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#faf6ef] mt-1">
                     {darkroomConfig.scenes.about.storyTitle}
@@ -357,7 +357,7 @@ export function Scene04About({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.22em] text-red-400 font-bold">
-                Complete Resume Record // 6 Years Experience
+                6 Years Experience
               </span>
               <h3 className="text-2xl sm:text-4xl font-black text-[#faf6ef] mt-1">
                 Employment History, Responsibilities &amp; Education
