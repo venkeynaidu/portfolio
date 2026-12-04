@@ -14,6 +14,7 @@ import {
 import { LinkedinIcon, GithubIcon } from "@/components/darkroom/brand-icons";
 import { darkroomConfig } from "@/config/darkroom-config";
 import { darkroomAudio } from "@/lib/darkroom-audio";
+import { Tilt3D } from "@/components/darkroom/tilt-3d";
 
 export function Scene06Contact() {
   const containerRef = useRef<HTMLElement>(null);
@@ -95,7 +96,8 @@ export function Scene06Contact() {
           transition={{ duration: 0.6 }}
           className="min-w-0 lg:col-span-6 flex justify-end"
         >
-          <div className="relative w-full max-w-lg bg-[#faf5ec] text-[#170c0d] rounded-sm p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.95)] border border-[#e6dccb]">
+          <Tilt3D intensity={5} glare={false} className="w-full max-w-lg rounded-sm">
+            <div className="relative w-full bg-[#faf5ec] text-[#170c0d] rounded-sm p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.95)] border border-[#e6dccb]">
             {/* Wooden Darkroom Clothespin / Clip at Top Center */}
             <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-6 h-10 rounded-t-sm rounded-b-md bg-gradient-to-b from-[#d8b787] via-[#b88f5a] to-[#7c582b] border border-amber-950/60 shadow-lg flex flex-col justify-center items-center pointer-events-none">
               <div className="w-full h-1 bg-zinc-700/80" />
@@ -201,12 +203,12 @@ export function Scene06Contact() {
                   Direct Channels &amp; Profiles
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   <a
                     href={darkroomConfig.contact.gmailComposeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-[#dc2626] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#dc2626] font-mono text-xs font-bold transition-all shadow-2xs"
+                    className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white hover:bg-[#dc2626] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#dc2626] font-mono text-xs font-bold transition-all shadow-2xs"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     <span>Gmail</span>
@@ -216,7 +218,7 @@ export function Scene06Contact() {
                     href={darkroomConfig.contact.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-[#0077b5] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#0077b5] font-mono text-xs font-bold transition-all shadow-2xs"
+                    className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white hover:bg-[#0077b5] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#0077b5] font-mono text-xs font-bold transition-all shadow-2xs"
                   >
                     <LinkedinIcon className="h-3.5 w-3.5" />
                     <span>LinkedIn</span>
@@ -226,7 +228,7 @@ export function Scene06Contact() {
                     href={darkroomConfig.contact.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-[#170c0d] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#170c0d] font-mono text-xs font-bold transition-all shadow-2xs"
+                    className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white hover:bg-[#170c0d] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#170c0d] font-mono text-xs font-bold transition-all shadow-2xs"
                   >
                     <GithubIcon className="h-3.5 w-3.5" />
                     <span>GitHub</span>
@@ -236,10 +238,18 @@ export function Scene06Contact() {
                     href={darkroomConfig.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-[#16a34a] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#16a34a] font-mono text-xs font-bold transition-all shadow-2xs"
+                    className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white hover:bg-[#16a34a] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#16a34a] font-mono text-xs font-bold transition-all shadow-2xs"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     <span>WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={darkroomConfig.contact.telUrl}
+                    className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white hover:bg-[#b91c1c] text-[#170c0d] hover:text-white border border-[#d6c9b4] hover:border-[#b91c1c] font-mono text-xs font-bold transition-all shadow-2xs"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>Call</span>
                   </a>
                 </div>
 
@@ -258,6 +268,7 @@ export function Scene06Contact() {
               </div>
             </div>
           </div>
+          </Tilt3D>
         </motion.div>
       </div>
     </section>

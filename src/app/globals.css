@@ -50,6 +50,24 @@ h1, h2, h3, h4, h5, h6 {
   background-repeat: repeat;
 }
 
+/* 3D Perspective Card Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
 /* Custom Darkroom Red Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

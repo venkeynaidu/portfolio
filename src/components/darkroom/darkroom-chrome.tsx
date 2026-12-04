@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, VolumeX, MessageSquare, FileText } from "lucide-react";
 import { darkroomConfig } from "@/config/darkroom-config";
+import { Darkroom3DParticles } from "@/components/darkroom/darkroom-3d-particles";
 import { cn } from "@/lib/utils";
 
 interface DarkroomChromeProps {
@@ -31,6 +32,9 @@ export function DarkroomChrome({
 }: DarkroomChromeProps) {
   return (
     <>
+      {/* 3D Perspective Floating Darkroom Dust & Safelight Bokeh Canvas */}
+      <Darkroom3DParticles />
+
       {/* Subtle 35mm Analog Film Grain Overlay */}
       <div className="darkroom-grain pointer-events-none fixed inset-0 z-40 opacity-[0.045]" />
 

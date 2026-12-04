@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Film } from "lucide-react";
 import { darkroomConfig } from "@/config/darkroom-config";
+import { Tilt3D } from "@/components/darkroom/tilt-3d";
 
 export function Scene05Skills() {
   const containerRef = useRef<HTMLElement>(null);
@@ -71,54 +72,55 @@ export function Scene05Skills() {
           {/* Illuminated 35mm Film Strip Bars */}
           <div className="space-y-3.5">
             {darkroomConfig.skills.map((skill, idx) => (
-              <motion.div
-                key={skill.id}
-                initial={{ opacity: 0, y: 36 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
-                className="relative rounded-xl bg-[#160b09]/92 border border-amber-600/35 hover:border-amber-400/75 p-4 sm:p-5 backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.8)] group overflow-hidden transition-colors"
-              >
-                {/* Authentic Top & Bottom Sprocket Perforations */}
-                <div className="flex justify-between gap-2 opacity-30 mb-2 pointer-events-none select-none overflow-hidden">
-                  {Array.from({ length: 18 }).map((_, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="h-1.5 w-2.5 rounded-[1px] bg-amber-200/80 shrink-0"
-                    />
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between gap-3 mb-2">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-600/40">
-                      {skill.filmCode}
-                    </span>
-                    <h3 className="font-mono text-sm sm:text-base font-extrabold text-[#faf6ef] tracking-wide group-hover:text-amber-200 transition-colors">
-                      {skill.label}
-                    </h3>
+              <Tilt3D key={skill.id} intensity={4} className="rounded-xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 36 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                  className="relative rounded-xl bg-[#160b09]/92 border border-amber-600/35 hover:border-amber-400/75 p-4 sm:p-5 backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.8)] group overflow-hidden transition-colors"
+                >
+                  {/* Authentic Top & Bottom Sprocket Perforations */}
+                  <div className="flex justify-between gap-2 opacity-30 mb-2 pointer-events-none select-none overflow-hidden">
+                    {Array.from({ length: 18 }).map((_, sIdx) => (
+                      <span
+                        key={sIdx}
+                        className="h-1.5 w-2.5 rounded-[1px] bg-amber-200/80 shrink-0"
+                      />
+                    ))}
                   </div>
 
-                  <span className="font-mono text-base sm:text-lg font-black text-red-400 tabular-nums">
-                    {skill.percent}%
-                  </span>
-                </div>
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-600/40">
+                        {skill.filmCode}
+                      </span>
+                      <h3 className="font-mono text-sm sm:text-base font-extrabold text-[#faf6ef] tracking-wide group-hover:text-amber-200 transition-colors">
+                        {skill.label}
+                      </h3>
+                    </div>
 
-                {/* Illuminated Backlit Skill Bar */}
-                <div className="h-2 w-full rounded-full bg-black/80 border border-white/10 overflow-hidden mb-2.5">
-                  <motion.div
-                    initial={{ width: "0%" }}
-                    whileInView={{ width: `${skill.percent}%` }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.9, delay: 0.15 + idx * 0.08, ease: "easeOut" }}
-                    className="h-full rounded-full bg-gradient-to-r from-red-600 via-amber-500 to-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.75)]"
-                  />
-                </div>
+                    <span className="font-mono text-base sm:text-lg font-black text-red-400 tabular-nums">
+                      {skill.percent}%
+                    </span>
+                  </div>
 
-                <div className="font-mono text-[11px] sm:text-xs text-neutral-300 leading-relaxed">
-                  {skill.tools}
-                </div>
-              </motion.div>
+                  {/* Illuminated Backlit Skill Bar */}
+                  <div className="h-2 w-full rounded-full bg-black/80 border border-white/10 overflow-hidden mb-2.5">
+                    <motion.div
+                      initial={{ width: "0%" }}
+                      whileInView={{ width: `${skill.percent}%` }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.9, delay: 0.15 + idx * 0.08, ease: "easeOut" }}
+                      className="h-full rounded-full bg-gradient-to-r from-red-600 via-amber-500 to-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.75)]"
+                    />
+                  </div>
+
+                  <div className="font-mono text-[11px] sm:text-xs text-neutral-300 leading-relaxed">
+                    {skill.tools}
+                  </div>
+                </motion.div>
+              </Tilt3D>
             ))}
           </div>
         </motion.div>

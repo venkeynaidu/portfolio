@@ -40,13 +40,16 @@ export interface DarkroomExperience {
   company: string;
   role: string;
   period: string;
+  projectPeriod?: string;
   location: string;
   logo: string;
   clientLogo?: string;
   client?: string;
+  projectsLabel?: string;
   award?: string;
   awardImage?: string;
   summary: string;
+  responsibilities: string[];
   stack: string[];
 }
 
@@ -57,7 +60,7 @@ export const darkroomConfig = {
     darkroomTitle: "THE DARKROOM — A 3D PORTFOLIO",
     role: "FULL STACK DEVELOPER + CLOUD ENGINEER",
     tagline: "Where scalable systems develop out of the dark.",
-    subTagline: "6+ years crafting Python, Django, FastAPI, React.js & Kafka architectures.",
+    subTagline: "6+ years crafting Python (Django, FastAPI), Laravel, React.js, MySQL & Kafka architectures.",
     portraitImage: "/darkroom/portrait.jpg",
     resumePdf: "/Venkatesh_Garaga_Resume.pdf",
   },
@@ -75,18 +78,18 @@ export const darkroomConfig = {
     projects: {
       image: "/darkroom/scene-03-projects.png",
       heading: "PRINTS ON THE LINE",
-      subheading: "Three flagship production systems — click any wet print to inspect architecture & code.",
+      subheading: "Three flagship production systems — hover in 3D, flip any wet print, or click to inspect.",
     },
     about: {
       image: "/darkroom/scene-04-about.png",
       pinnedNotes: [
-        "01 // 2018 · B.Tech EEE (JNTUK) — Where hardware logic met software systems.",
-        "02 // 2020 · Arowana Solutions — Shipped e-commerce & matchmaking portals.",
-        "03 // 2021 · Tulasi Technologies — Scaled industrial ERPs for Godrej & SBL.",
-        "04 // 2024–Present · MicroGenesis (ADA Defense) — Honored with H1 2025-26 Outstanding Performance Trophy.",
+        "01 // 2018 · B.Tech EEE — Sri Prakash College of Engineering (JNTUK).",
+        "02 // Sep 2020 – Sep 2021 · Arowana Software Solutions (Visakhapatnam).",
+        "03 // Dec 2021 – Oct 2024 · Tulasi Technologies Pvt. Ltd. (Bangalore).",
+        "04 // Nov 2024 – Present · MicroGenesis TechSoft (ADA Defense) + H1 2025-26 Award Trophy.",
       ],
       storyTitle: "THE STORY SO FAR",
-      bio: "I'm a Full Stack Developer who thinks like a darkroom printer: every complex architecture begins in silence as raw requirements, and I develop it layer by layer—across Python APIs, Kafka streams, React dashboards, and Kubernetes clusters—until it is sharp, resilient, and production-ready.",
+      bio: "Full Stack Developer with 6 years of experience architecting scalable web applications using Python (Django, FastAPI), Laravel, React.js, MySQL, and Apache Kafka. Proficient in building event-driven RESTful APIs, optimizing database performance, automating E2E testing with Playwright & Postman, and cloud-native deployments with AWS (IAM), Docker & Kubernetes.",
       interests: ["Coding", "Travel", "Coffee", "Music", "Photography"],
       stats: [
         { value: 6, suffix: "+", label: "Years experience" },
@@ -115,17 +118,17 @@ export const darkroomConfig = {
     category: "DEFENSE & AEROSPACE ENTERPRISE",
     client: "Aeronautical Development Agency (ADA)",
     company: "MicroGenesis TechSoft Pvt. Ltd.",
-    period: "Nov 2024 – Present",
+    period: "Nov 2024 – Sep 2026 / Present",
     role: "Software Engineer",
     summary:
-      "Comprehensive web-based Project Management & Reporting System engineered for Aeronautical Development Agency (ADA). Features secure RESTful APIs, real-time Apache Kafka ticket notifications, interactive React.js executive dashboards, optimized MySQL/ORM queries, 100% Playwright automated QA, and Docker + Kubernetes orchestration.",
+      "Web-based Project Management and Reporting System engineered for Aeronautical Development Agency (ADA) using Python, Django, DRF, FastAPI, React.js, and MySQL, integrated with Apache Kafka for real-time event-driven notifications. Covers requirement management, task creation, ticket assignment, executive analytics dashboards, Playwright & Postman automated QA, and Docker + Kubernetes orchestration.",
     highlights: [
-      "Architected Python, Django REST Framework & FastAPI microservices handling high-concurrency defense workflows.",
-      "Integrated Apache Kafka event pipelines for instant real-time ticket assignments and departmental alerts.",
-      "Designed interactive React.js analytics dashboards auditing sprint milestones, requirements, and team velocity.",
-      "Automated end-to-end & API test suites with Playwright and Postman; deployed via Docker & Kubernetes.",
+      "Architected scalable backend modules & secure RESTful APIs using Python, Django, DRF & FastAPI alongside Apache Kafka workflows.",
+      "Designed and optimized MySQL database schemas and Django ORM models for real-time reporting and complex data queries.",
+      "Developed interactive requirement tracking, ticket management, task assignment & executive analytics dashboards in React.js.",
+      "Automated E2E & API testing with Playwright and Postman while managing containerized deployments via Docker, Kubernetes & Git.",
     ],
-    tags: ["Python 3.12", "Django & DRF", "FastAPI", "React.js", "Apache Kafka", "Docker & K8s"],
+    tags: ["Python 3.12", "Django & DRF", "FastAPI", "React.js", "Apache Kafka", "Docker & K8s", "Playwright"],
     image: "/darkroom/projects/pms-mockup.png",
     accentColor: "#ef4444",
   } satisfies DarkroomProject,
@@ -138,15 +141,15 @@ export const darkroomConfig = {
       shortTitle: "PMS // ADA DEFENSE",
       category: "AEROSPACE & DEFENSE PLATFORM",
       client: "Aeronautical Development Agency (ADA)",
-      company: "MicroGenesis TechSoft",
-      period: "Nov 2024 – Present",
+      company: "MicroGenesis TechSoft Pvt. Ltd.",
+      period: "Nov 2024 – Sep 2026",
       role: "Software Engineer",
       summary:
-        "Real-time defense project reporting and ticket management architecture powered by Django, FastAPI, Apache Kafka, React.js, MySQL, Playwright, and Kubernetes.",
+        "Real-time defense project reporting and ticket assignment system built with Python, Django, DRF, FastAPI, Apache Kafka, React.js, MySQL, Playwright, Docker & Kubernetes.",
       highlights: [
-        "Requirement tracking, task creation, and multi-team ticket routing with sub-40ms API latency.",
-        "Real-time Apache Kafka notification streams keeping defense engineering teams synchronized.",
-        "100% Playwright E2E and Postman regression coverage prior to containerized Kubernetes release.",
+        "Requirement management, task creation, ticket assignment & live progress dashboards.",
+        "Apache Kafka event-driven notifications + optimized MySQL schemas & ORM queries.",
+        "Automated E2E Playwright & Postman testing + Docker & Kubernetes container orchestration.",
       ],
       tags: ["Python", "FastAPI", "React.js", "Kafka", "Kubernetes"],
       image: "/darkroom/projects/pms-mockup.png",
@@ -155,19 +158,19 @@ export const darkroomConfig = {
     {
       id: "sbl-erp",
       num: "02",
-      title: "SBL FOOD & BEVERAGE ERP",
+      title: "SRI BHAGYA LAKSHMI ENTERPRISES ERP",
       shortTitle: "SBL ENTERPRISE ERP",
-      category: "INDUSTRIAL DISTRIBUTION & FLEET",
+      category: "PRODUCTION, FLEET & ACCOUNTING",
       client: "Sri Bhagya Lakshmi Enterprises (SBL)",
       company: "Tulasi Technologies Pvt. Ltd.",
-      period: "Apr 2023 – Oct 2024",
+      period: "Dec 2021 – Oct 2024",
       role: "Software Engineer",
       summary:
-        "End-to-end distribution, vehicle fleet logistics, inventory, and financial accounting ERP with strict MySQL TCL transactions and multi-server database replication.",
+        "Scalable enterprise web application automating end-to-end production, vehicle management, sales, purchases, inventory, and financial accounting with MySQL TCL & AWS (IAM).",
       highlights: [
-        "Automated production, vehicle dispatch logistics, purchasing, sales, and accounting workflows.",
-        "Implemented MySQL TCL (COMMIT/ROLLBACK) integrity and master-replica DB sync across facilities.",
-        "Deployed containerized services on AWS (IAM) via Docker & Kubernetes with Kafka live events.",
+        "Automated production, vehicle logistics, purchasing, sales & accounting workflows via DRF & FastAPI.",
+        "Optimized MySQL databases with TCL transactions & master-replica replication for zero financial mismatch.",
+        "Automated Playwright & Postman QA; deployed containerized services on AWS (IAM) via Docker & Kubernetes.",
       ],
       tags: ["Django", "FastAPI", "MySQL TCL", "AWS IAM", "Docker"],
       image: "/darkroom/projects/sbl-mockup.png",
@@ -178,19 +181,19 @@ export const darkroomConfig = {
       num: "03",
       title: "POULTRY ERP SYSTEM",
       shortTitle: "GLOBAL POULTRY ERP",
-      category: "COMMERCIAL AGRI-TECH SUITE",
+      category: "HATCHERY & SUPPLY CHAIN SUITE",
       client: "Godrej Foods & Central Poultry Malawi",
       company: "Tulasi Technologies Pvt. Ltd.",
-      period: "Dec 2021 – Apr 2023",
+      period: "Dec 2021 – Oct 2024",
       role: "Software Engineer",
       summary:
-        "Full-lifecycle agri-industrial ERP managing egg incubation, hatchery batches, feed conversion analytics, invoicing, and fleet distribution across commercial conglomerates.",
+        "Comprehensive agri-industrial ERP managing hatchery batches, egg incubation, feed analytics, invoicing, accounting, and vehicle logistics with Kafka & Apache server CI/CD.",
       highlights: [
-        "End-to-end operational lifecycle tracking from hatchery incubation to retail sales & financial ledgers.",
-        "React.js executive P&L analytics and cost forecasting dashboards linked to Kafka stock updates.",
-        "Automated Playwright E2E QA and high-availability AWS cloud infrastructure.",
+        "End-to-end modules for hatchery management, sales, purchasing, inventory, accounting, invoicing & fleet logistics.",
+        "Event-driven Apache Kafka streaming + responsive React.js live reporting & P&L dashboards.",
+        "Deployed containerized services on AWS (IAM) using Docker, Kubernetes, Apache & CI/CD workflows.",
       ],
-      tags: ["Python", "DRF", "React.js", "Apache Kafka", "AWS"],
+      tags: ["Python", "DRF", "React.js", "Kafka", "Apache / AWS"],
       image: "/darkroom/projects/poultry-mockup.png",
       accentColor: "#10b981",
     },
@@ -261,38 +264,38 @@ export const darkroomConfig = {
 
   skills: [
     {
-      id: "backend",
-      label: "BACKEND & APIs",
+      id: "languages-frameworks",
+      label: "LANGUAGES & BACKEND FRAMEWORKS",
       percent: 96,
-      tools: "Python 3.12 · Django & DRF · FastAPI · PHP · Laravel · RESTful Architecture",
+      tools: "Python 3.12 · JavaScript · PHP · Django · DRF · FastAPI · Laravel · Pip",
       filmCode: "ILFORD HP5 · 400",
     },
     {
-      id: "frontend",
-      label: "FRONTEND & UI",
+      id: "frontend-ui",
+      label: "UI TECHNOLOGIES & FRONTEND",
       percent: 93,
-      tools: "React.js · JavaScript (ES6+) · TypeScript · HTML5 · CSS3 · Tailwind CSS",
+      tools: "React.js · HTML5 · CSS3 · JavaScript (ES6+) · Tailwind CSS · Analytics Dashboards",
       filmCode: "KODAK TRI-X · 400",
     },
     {
-      id: "streaming",
-      label: "DATA & EVENT STREAMING",
+      id: "database-streaming",
+      label: "DATABASE, CLOUD & STREAMING",
       percent: 91,
-      tools: "MySQL Schema & TCL · DB Replication · Apache Kafka · ORM Tuning",
+      tools: "MySQL · Apache Kafka · AWS (IAM) · DB Replication · TCL Transactions · Apache HTTP",
       filmCode: "CINE-STILL · 800T",
     },
     {
-      id: "cloud-qa",
-      label: "CLOUD, DEVOPS & QA",
-      percent: 89,
-      tools: "AWS (IAM) · Docker · Kubernetes · Playwright E2E · Postman · Git & Bitbucket",
+      id: "devops-qa",
+      label: "DEVOPS, QA & VERSION CONTROL",
+      percent: 90,
+      tools: "Docker · Kubernetes · Playwright (E2E) · Postman · Git · Bitbucket · Jira · CI/CD",
       filmCode: "PORTRA · 800",
     },
     {
-      id: "ai-tooling",
-      label: "AI WORKFLOWS & IDEs",
-      percent: 88,
-      tools: "Claude · Gemini · ChatGPT · Kimi · Antigravity · VSCode · PyCharm · Jira",
+      id: "ai-ides",
+      label: "AI HELPERS & MODERN IDEs",
+      percent: 89,
+      tools: "Gemini · ChatGPT · Claude · Kimi · VSCode · PyCharm · Antigravity · Claude Code",
       filmCode: "EKTAR · 100",
     },
   ] satisfies DarkroomSkill[],
@@ -302,15 +305,23 @@ export const darkroomConfig = {
       company: "MicroGenesis TechSoft Pvt. Ltd.",
       role: "Software Engineer",
       period: "Nov 2024 – Present",
+      projectPeriod: "Nov 2024 – Sep 2026 (PMS)",
       location: "Bangalore, India",
       logo: "/logos/microgenesis.png",
       clientLogo: "/logos/ada-defense.png",
       client: "Aeronautical Development Agency (ADA)",
+      projectsLabel: "Project Management System (PMS) & VCS",
       award: "Outstanding Performance Award (H1 2025-26) by MD Manoj Tharian",
       awardImage: "/certificates/outstand.jpg",
       summary:
-        "Developing mission-critical Project Management (PMS) & air-gapped AI systems for ADA using Python, Django, DRF, FastAPI, React.js, Apache Kafka, MySQL, Playwright, Docker & Kubernetes.",
-      stack: ["Python 3.12", "Django", "FastAPI", "React.js", "Kafka", "Playwright", "K8s"],
+        "Architected scalable Project Management & Reporting Systems (PMS) and air-gapped solutions for ADA within an Agile environment.",
+      responsibilities: [
+        "Architected scalable backend modules & RESTful APIs using Python, Django, DRF & FastAPI alongside event-driven Apache Kafka workflows.",
+        "Designed and optimized MySQL database schemas & Django ORM models to power real-time reporting and complex data queries.",
+        "Developed interactive ticket management, task assignment & analytics dashboard modules integrated with React.js.",
+        "Automated end-to-end & API testing with Playwright and Postman while managing containerized deployments using Docker, Kubernetes & Git.",
+      ],
+      stack: ["Python 3.12", "Django", "DRF", "FastAPI", "React.js", "Kafka", "MySQL", "Playwright", "Docker", "Kubernetes"],
     },
     {
       company: "Tulasi Technologies Pvt. Ltd.",
@@ -318,10 +329,17 @@ export const darkroomConfig = {
       period: "Dec 2021 – Oct 2024",
       location: "Bangalore, India",
       logo: "/logos/tulasi.png",
-      client: "Godrej Foods, Central Poultry & Sri Bhagya Lakshmi Enterprises",
+      client: "Sri Bhagya Lakshmi Enterprises, Godrej Foods & Central Poultry",
+      projectsLabel: "Sri Bhagya Lakshmi Enterprises ERP & Poultry ERP System",
       summary:
-        "Architected scalable enterprise ERPs for industrial food logistics and commercial poultry hatcheries integrating Kafka event streaming, MySQL replication, React dashboards, Playwright QA, and AWS (IAM) Docker deployments.",
-      stack: ["Python", "Django", "FastAPI", "React.js", "Kafka", "MySQL TCL", "AWS IAM"],
+        "Engineered scalable enterprise business automation & commercial Poultry ERP platforms across hatchery, sales, purchasing, inventory, accounting, invoicing & fleet logistics.",
+      responsibilities: [
+        "Collaborated with clients & cross-functional Agile teams to architect scalable backend services using Python, Django, DRF & FastAPI.",
+        "Developed secure RESTful APIs, real-time Apache Kafka event streaming, and responsive React.js frontends across hatchery, inventory, accounting, invoicing & fleet modules.",
+        "Automated E2E, functional & API testing using Playwright and Postman to validate financial & business logic quality.",
+        "Managed cloud deployment, CI/CD workflows & server maintenance on AWS (IAM) using Docker, Kubernetes, Apache & Git.",
+      ],
+      stack: ["Python", "Django", "DRF", "FastAPI", "React.js", "Kafka", "MySQL TCL", "AWS (IAM)", "Docker", "Kubernetes", "Apache", "Playwright", "Postman"],
     },
     {
       company: "Arowana Software Solutions Pvt. Ltd.",
@@ -329,23 +347,32 @@ export const darkroomConfig = {
       period: "Sep 2020 – Sep 2021",
       location: "Visakhapatnam, India",
       logo: "/logos/arowana.png",
-      client: "Cartel & Catholica Kalyanavedhika",
+      client: "Cartel E-Commerce & Catholica Kalyanavedhika",
+      projectsLabel: "Cartel E-Commerce & Catholica Matrimony",
       summary:
-        "Built foundational Python & Django RESTful backends, responsive HTML5/CSS3/JS interfaces, Razorpay payment integrations, RBAC security, and optimized MySQL queries.",
-      stack: ["Python", "Django", "HTML5", "CSS3", "JavaScript", "MySQL", "Git"],
+        "Developed web applications, RESTful APIs, payment integrations (Razorpay), RBAC user controls, and optimized relational MySQL queries.",
+      responsibilities: [
+        "Built maintainable Python & Django backend RESTful APIs serving consumer web portals and companion Android apps.",
+        "Created intuitive responsive UI modules using HTML5, CSS3, and modern JavaScript.",
+        "Integrated Razorpay payment gateway, SMS order alerts, and Role-Based Access Control (RBAC).",
+        "Optimized MySQL queries and participated in daily Agile sprints, defect triage & Git branching workflows.",
+      ],
+      stack: ["Python", "Django", "HTML5", "CSS3", "JavaScript", "MySQL", "Razorpay", "Git"],
     },
   ] satisfies DarkroomExperience[],
 
   education: [
     {
-      degree: "B.Tech in Electrical & Electronics Engineering",
+      degree: "B.Tech in Electrical and Electronics Engineering",
       institution: "Sri Prakash College of Engineering (JNTUK)",
       year: "2018",
+      detail: "Four-year undergraduate engineering degree focused on systems engineering, digital logic, and computational problem solving.",
     },
     {
       degree: "Intermediate (MPC)",
       institution: "Government Junior College",
       year: "2014",
+      detail: "Higher secondary certification in Mathematics, Physics & Chemistry.",
     },
   ],
 
@@ -412,6 +439,7 @@ export const darkroomConfig = {
   contact: {
     email: "venkateshgaraga5g@gmail.com",
     phone: "+91-9490661434",
+    telUrl: "tel:+919490661434",
     whatsappUrl: "https://wa.me/919490661434",
     linkedinUrl: "https://www.linkedin.com/in/venkatesh-garaga-89a561199",
     linkedinHandle: "venkatesh-garaga-89a561199",
@@ -443,6 +471,12 @@ export const darkroomConfig = {
         label: "WhatsApp",
         handle: "+91-9490661434",
         href: "https://wa.me/919490661434",
+      },
+      {
+        id: "call",
+        label: "Call",
+        handle: "+91-9490661434",
+        href: "tel:+919490661434",
       },
     ],
   },

@@ -128,6 +128,10 @@ export default function Home() {
             setActiveCert(null);
             setCertsOpen(true);
           }}
+          onSelectCert={(cert) => {
+            setActiveCert(cert);
+            setCertsOpen(true);
+          }}
         />
         <Scene05Skills />
         <Scene06Contact />
