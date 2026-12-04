@@ -99,7 +99,7 @@ export function Scene04About({
         <div className="absolute inset-0 bg-gradient-to-b from-[#070405] via-[#080405]/78 to-[#070405]" />
       </motion.div>
 
-      <div className="relative z-20 w-full max-w-7xl mx-auto pt-10 space-y-16">
+      <div id="about" className="relative z-20 w-full max-w-7xl mx-auto pt-10 space-y-20">
         {/* ── TOP ROW: Clear 3D Portrait Flip Frame (Left) + Story Card (Right) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Clear Daylight Portrait in Interactive 3D Pinned Print Frame */}
@@ -353,7 +353,7 @@ export function Scene04About({
         </div>
 
         {/* ── ON-SCROLL WORK EXPERIENCE & EDUCATION CONTACT SHEET (No Click Needed) ── */}
-        <div className="space-y-8 pt-6 border-t border-red-950/60">
+        <div id="expertise" className="space-y-8 pt-10 border-t border-red-950/60 scroll-mt-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.22em] text-red-400 font-bold">
@@ -502,7 +502,7 @@ export function Scene04About({
           </div>
 
           {/* 3D Trophy & 7 Verified Certificates Contact Sheet Strip */}
-          <div className="space-y-4 pt-4">
+          <div id="certifications" className="space-y-4 pt-8 scroll-mt-24">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <Trophy className="h-4 w-4 text-amber-400" />

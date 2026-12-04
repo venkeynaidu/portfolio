@@ -32,7 +32,7 @@ export function Scene03Projects({ onOpenProject }: Scene03ProjectsProps) {
 
   return (
     <section
-      id="scene-03"
+      id="projects"
       ref={containerRef}
       className="relative min-h-screen w-full overflow-hidden flex flex-col justify-center bg-[#070405] border-t border-red-950/50 py-24 px-4 sm:px-8"
     >

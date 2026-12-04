@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DarkroomLoader } from "@/components/darkroom/darkroom-loader";
-import { DarkroomChrome } from "@/components/darkroom/darkroom-chrome";
-import { Scene01Light } from "@/components/darkroom/scene-01-light";
+import { TopNavbar } from "@/components/darkroom/top-navbar";
+import { DarkroomEffects } from "@/components/darkroom/darkroom-effects";
+import { Hero360Turntable } from "@/components/darkroom/hero-360-turntable";
 import { Scene02Developing } from "@/components/darkroom/scene-02-developing";
 import { Scene03Projects } from "@/components/darkroom/scene-03-projects";
 import { Scene04About } from "@/components/darkroom/scene-04-about";
@@ -26,18 +27,19 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const SCENE_IDS = [
-  "scene-01",
-  "scene-02",
-  "scene-03",
-  "scene-04",
-  "scene-05",
-  "scene-06",
+const TRACKED_SECTIONS = [
+  "home",
+  "about",
+  "expertise",
+  "certifications",
+  "skills",
+  "projects",
+  "contact",
 ];
 
 export default function Home() {
   const [loaded, setLoaded] = useState(false);
-  const [activeScene, setActiveScene] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
   const [flashTick, setFlashTick] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
 
@@ -49,31 +51,31 @@ export default function Home() {
     null
   );
 
-  const lastSceneRef = useRef(0);
+  const lastSectionRef = useRef("home");
 
   useEffect(() => {
     const triggers: ScrollTrigger[] = [];
 
-    SCENE_IDS.forEach((id, idx) => {
+    TRACKED_SECTIONS.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
 
       const trigger = ScrollTrigger.create({
         trigger: el,
-        start: "top 52%",
-        end: "bottom 48%",
+        start: "top 50%",
+        end: "bottom 50%",
         onEnter: () => {
-          setActiveScene(idx);
-          if (lastSceneRef.current !== idx) {
-            lastSceneRef.current = idx;
+          setActiveSection(id);
+          if (lastSectionRef.current !== id) {
+            lastSectionRef.current = id;
             setFlashTick((t) => t + 1);
             darkroomAudio.playCameraShutter();
           }
         },
         onEnterBack: () => {
-          setActiveScene(idx);
-          if (lastSceneRef.current !== idx) {
-            lastSceneRef.current = idx;
+          setActiveSection(id);
+          if (lastSectionRef.current !== id) {
+            lastSectionRef.current = id;
             setFlashTick((t) => t + 1);
             darkroomAudio.playCameraShutter();
           }
@@ -92,36 +94,33 @@ export default function Home() {
     setSoundOn(nextState);
   };
 
-  const handleJumpToScene = (idx: number) => {
-    const id = SCENE_IDS[idx];
+  const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <div className="relative min-h-screen w-full max-w-[100vw] bg-[#070405] text-[#f5efe6] overflow-x-clip">
+    <div className="relative min-h-screen w-full max-w-[100vw] bg-[#050505] text-[#f5efe6] overflow-x-clip">
       {/* "Developing... %" Preloader */}
       {!loaded && <DarkroomLoader onComplete={() => setLoaded(true)} />}
 
-      {/* Fixed Top-Left Name, Scene-1 Sound & Let's Talk Buttons, Flash & Grain */}
-      <DarkroomChrome
-        activeScene={activeScene}
-        flashTick={flashTick}
+      {/* Fixed Minimal Navbar (Venkatesh., Home..Contact, Hire Me) */}
+      <TopNavbar
+        activeSection={activeSection}
         soundOn={soundOn}
         onToggleSound={handleToggleSound}
-        onJumpToScene={handleJumpToScene}
       />
 
-      {/* 6 Cinematic Scroll-Driven Darkroom Scenes */}
+      {/* 3D Depth Particles, Analog Film Grain & Camera Flash */}
+      <DarkroomEffects flashTick={flashTick} />
+
+      {/* Mixed 360° Scroll-Scrubbed Studio Turntable + Darkroom Experience */}
       <main className="relative z-10 w-full overflow-x-clip">
-        <Scene01Light
-          onNextScene={() => handleJumpToScene(1)}
-          onJumpToContact={() => handleJumpToScene(5)}
+        <Hero360Turntable
+          onViewWork={() => scrollTo("projects")}
+          onContact={() => scrollTo("contact")}
         />
-        <Scene02Developing onOpenProject={(p) => setSelectedProject(p)} />
-        <Scene03Projects onOpenProject={(p) => setSelectedProject(p)} />
+
         <Scene04About
           onOpenDossier={() => setDossierOpen(true)}
           onOpenCertificates={() => {
@@ -133,11 +132,17 @@ export default function Home() {
             setCertsOpen(true);
           }}
         />
+
         <Scene05Skills />
+
+        <Scene02Developing onOpenProject={(p) => setSelectedProject(p)} />
+
+        <Scene03Projects onOpenProject={(p) => setSelectedProject(p)} />
+
         <Scene06Contact />
       </main>
 
-      {/* Lightbox Modals */}
+      {/* Interactive Lightbox Modals */}
       <ProjectLightboxModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
