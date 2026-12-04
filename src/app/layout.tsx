@@ -1,68 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://localhost:5443"),
-  title: "Garaga Venkatesh | Senior Full Stack Developer & Cloud Engineer",
+  title: "Garaga Venkatesh | The Darkroom — 3D Full Stack Portfolio",
   description:
-    "Portfolio of Garaga Venkatesh — 6 years of experience architecting scalable web applications using Python (Django, FastAPI), React.js, Apache Kafka, MySQL, Docker, and Kubernetes. Client deliverables for Aeronautical Development Agency (ADA) and Enterprise ERPs.",
+    "Cinematic photography darkroom portfolio of Garaga Venkatesh — 6+ years architecting Python (Django, FastAPI), React.js, Apache Kafka, MySQL, Docker & Kubernetes systems.",
   keywords: [
     "Garaga Venkatesh",
     "Full Stack Developer",
     "Python Developer",
-    "FastAPI",
     "Django",
+    "FastAPI",
     "React.js",
     "Apache Kafka",
     "Kubernetes",
     "Docker",
-    "Playwright",
-    "Bangalore Software Engineer",
+    "Darkroom Portfolio",
   ],
   authors: [{ name: "Garaga Venkatesh" }],
   openGraph: {
-    title: "Garaga Venkatesh | Senior Full Stack Developer & Cloud Engineer",
+    title: "Garaga Venkatesh | The Darkroom — 3D Portfolio",
     description:
-      "6 years of experience architecting scalable web applications, event-driven streaming pipelines, and resilient cloud systems.",
+      "6+ years building enterprise Python, FastAPI, React.js, Kafka, and Kubernetes systems.",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/profile.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Garaga Venkatesh - Full Stack Developer",
+        url: "/darkroom/scene-01-light.png",
+        width: 1376,
+        height: 768,
+        alt: "Garaga Venkatesh Darkroom Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Garaga Venkatesh | Senior Full Stack Developer",
+    title: "Garaga Venkatesh | The Darkroom Portfolio",
     description:
-      "Building scalable web applications with Python, Django, FastAPI, React.js, and Apache Kafka.",
-    images: ["/profile.jpg"],
+      "Scroll-driven photography darkroom portfolio featuring 6+ years of full-stack engineering.",
+    images: ["/darkroom/scene-01-light.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#efe9df",
+  themeColor: "#070405",
   width: "device-width",
   initialScale: 1,
 };
@@ -73,20 +55,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-[#a87b42] selection:text-white">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+    <html lang="en" className="dark h-full antialiased">
+      <body className="min-h-full flex flex-col bg-[#070405] text-[#f5efe6] font-sans antialiased selection:bg-red-600 selection:text-white">
+        {children}
       </body>
     </html>
   );
